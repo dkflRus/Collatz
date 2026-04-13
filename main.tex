@@ -2,6 +2,7 @@
 \usepackage{amssymb}
 \usepackage{amsmath}
 \usepackage{xcolor}
+
 \begin{document}
 
 Ich bedanke Ihnen herzlich dass Sie an meine Arbeit angwewndet hatte, aber ehrlich gesagt sie ist kaum lesbar. Nicht nur weil ich LaTeX 2tes Mal in meinem Leben nutze sondern auch weil meine Faehigkeiten etwas in English auszudruecken zumindest uengenuegend sind.
@@ -22,8 +23,8 @@ With overline operator ($\overline{abcde...} (a,b,c,d,e,...\in \{0,1,2,3,4,5,6,7
 
 \begin{equation} \label{eq:f}
 f: \mathbb{N} \to \mathbb{N} , x \mapsto \left \{ \begin{array}{cl}
-    x/2 & :  2|x \\
-    3x+1 & : 2\not|x
+    x/2 & :  \mid x \\
+    3x+1 & : 2\nmid x
     \end{array} \right \};
 \end{equation}
 
@@ -82,6 +83,15 @@ or using $|n|$ operator simply
     (\forall x_1,i\in \mathbb{N}\exists j\in\mathbb{N}:(j>i\land |Collatz(x_1)_i|>|Collatz(x_1)_j|))
 \end{equation}
 
+% Since our number has limited length amount of numbers that is following current number and that have same length as current one is limited. Instead of line: $x\rightarrow$ number with length bigger or equal to $x\rightarrow$number with length bigger or equal to $x\rightarrow$number with length bigger or equal to $x\rightarrow$...number with length smaller than $x$\\
+% we can use:$x\rightarrow$ number with length bigger than $|x|\rightarrow$first number with length equal to $x\rightarrow$number with length bigger than $|x|\rightarrow$ number with length bigger than $|x|\rightarrow$second number with length equal to $x\rightarrow$...last number with length equal to $x$. And since this point we apply \eqref{eq:semi real problem} to this last number with length equal to $x$, none of numbers following it will have length equal to $|x|$: LOOPS???
+% last number with length equal to $x\rightarrow$number with length bigger than $|x|\rightarrow$ number with length bigger than $|x|\rightarrow...\rightarrow$number with length smaller than $x$\\
+
+% So we transform \eqref{eq:semi real problem}:
+% \begin{equation} \label{eq:real problem}
+%     (\forall x_1,i\in \mathbb{N}\exists j\in\mathbb{N}:(j>i\land |Collatz(x_1)_i|\geq|Collatz(x_1)_j|))
+% \end{equation}
+
 In following text we will prove \eqref{eq:real problem}.
 
 \subsubsection*{Parts of binary number}
@@ -138,7 +148,7 @@ It is not required to define if first or last eigit of any Alternation Part is o
     
     \item analogous with neighbouring if Alternation with $l$,
     in number with Configuration ...-A-l-... most right digit must be one
-    \item Alternation can not neighbor with other Alternation, either they are separated with Solid length 2 or they are one Alternation
+    \item Alternation can not neighbour with other Alternation, either they are separated with Solid length 2 or they are one Alternation
     \item When Alternation is most left Part of number its most left digit must be one (this rule will change slightly in next chapters)
 \end{itemize}
 
@@ -193,10 +203,9 @@ In \eqref{eq:f}  2 operations on numbers are introduced, here is how they look o
 \\\\In this case \eqref{eq:real problem} is obviously true.
 
     \item 3x+1:When binary number is odd, it ends with one\footnote{Proof???}
-\\\\This case is discussed in rest of the paper
+\\\\In next chapters only arrays staring with odd numbers will be discussed.
 \end{itemize}
 
-Since we since now only discuss 3x+1, argument of the function is always odd.
 Odd number in binary form must have one as most right digit. That means that most right Part can not be $l$, and if most part is Alternations that its most right digit must be one. 
 
 \subsection*{3x+1 with binary numbers}
@@ -258,7 +267,7 @@ During addition in 3x+1 operation we only need to look on changes of part to the
 
 \eqref{eq:f} suggests that after 3x+1 operation number will always be even, because initial number must be odd:
 
-$f(x_i)=3x_i+1 \Leftrightarrow \exists n\in \mathbb{N}_0 : x_i=2*n+1 \Rightarrow f(x_i)=(2x_i+1)*3+1=2*(3x_i+1) \Rightarrow 2|f(x_i)$.
+$f(x_i)=3x_i+1 \Leftrightarrow \exists n\in \mathbb{N}_0 : x_i=2*n+1 \Rightarrow f(x_i)=(2x_i+1)*3+1=2*(3x_i+1) \Rightarrow 2 \mid f(x_i)$.
 
 Result of 3x+1 will be executed exactly $l$ times until one that is closest to the right side of binary number will not stand at last place and number will be odd.
 
@@ -273,8 +282,11 @@ Result of 3x+1 will be executed exactly $l$ times until one that is closest to t
 \end{equation}
 
 
-Since right part of number does not change, we can ignore that we add 1 to this number despite the fact that it states so in \eqref{eq:f}. So we formulate this action over right part of the number as $3x(+1)$, or just $3x$, what is good because we will need to think only about one operation from two. Because of this we will operate with parts of binary number in the middle or in the right side in arbitrary place, but more on that in next paragraph.
+Since right part of number does not change, we can ignore that we add 1 to this number despite the fact that it states so in \eqref{eq:f}. So we formulate this action over right part of the number as \textbf{3x(+1)}
 
+Operation 3x(+1) is easier case of the 3x+1 operation: operation 3x+1 includes both 3x+1 when +1 is important (in part of number left to separation zero) and 3x(+1) when +1 changes nothing (in part of number left to separation zero)
+
+$3x(+1)$, or just $3x$ is good because we will need to think only about one operation from two. Because of this we will operate with parts of binary number in the middle or in the right side in arbitrary place, but more on that in next paragraph.
 
 
 Important to mention that in some cases right part of number that is not affected by +1 does not exist n some cases. One of them is when there is no separation zero or, to say more precise, it lays outside of the number:
@@ -287,7 +299,7 @@ $
 1
 $
 
-Later there will be more cases when separation zero does not exist.
+Later separation zero will be described more precise.
 
 \paragraph*{Multiplication by 3}
 
@@ -300,30 +312,7 @@ $a=\overline{a_m a_{m-1} ... a_1}
 
 To add $2a$ to $a$ we can remember Parts of binary number: l, t, A.
 
-Let's try to execute 3x+1 on part right to separation zero. Since number must end with 1 to be odd and being able to fit in 3x+1 only t and A are left. We can begin with number which ends with t-part. Here under digits place which they have in number is written:
-
-$a=(...other\ digits...)\overbrace{\underset{k}{1}...\underset{3}{1}\underset{2}{1}\underset{1}{1}}^{k\geq2}; 2a=(...other\ digits...)\overbrace{\underset{k+1}{1}...\underset{2}{1}}^{k}\underset{1}{0}$
-
-\begin{tabular}{l|c c c c c c|}
-    $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
-    --------\\
-    $2a:$ & $...$& $1$& $1$& $1$& $1$ & $0$\\
-    $a:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
-    $carry:$ & $...$& $+1$& $+1$& $+1$& $0$& $-$ \\
-    --------\\
-    $2a+a$ & $1$& $1$& $1$& $1$& $0$& $1$ \\
-\end{tabular}
-
-Pattern that all digits are 1 and it always has carry can be proved with induction for $2 \leq l < \infty$.\footnote{Induction for function must be added in appendix ???}\newline
-
-So, algorithm of getting part information after 3x+1 is:
-\begin{enumerate}
-    \item Take 5-6 digits from the Part
-    \item Calculate 2x of the Part by shifting one position to the left with pulling appropriate digit on the left
-    \item adding initial carry (if there is any)
-    \item calculate 2x+x+carry
-    \item check if result is periodic
-\end{enumerate}
+\subparagraph{3x(+1) left to separation zero}
 
 Let's try to calculate 3x on part left to separation zero in the middle of the t-Part where 3x+1 can be replaced with just 3x:\\
 \\We get digits from Part 
@@ -355,11 +344,11 @@ $    2a=
 
 t-part:\begin{tabular}{l|c c c c c c|}
     $place:$ & $...$& $m+3$& $m+2$& $m+1$ & $m$ & $...$\\
-    --------\\
+    \hline
     $2a:$ & $...$& $1$& $1$& $1$& $1$ & $1$\\
     $a:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
-    $carry:$ & $...$& $+1$& $+1$& $+1$& $+1$& $+1$ \\
-    --------\\
+    $carry:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
+    \hline
     $2a+a$ & $1$& $1$& $1$& $1$& $1$& $1$ \\
 \end{tabular}
 
@@ -373,11 +362,11 @@ $a=\underline{100010\overbrace{1111111111}^t000001}; 2a=\underline{100010\overbr
 l-part:
 \begin{tabular}{l|c c c c c c|}
     $place:$ & $...$& $m+2$& $m+1$& $m$ & $...$\\
-    --------\\
+    \hline
     $2a:$ & $...$& $0$& $0$& $0$& $...$\\
     $a:$ & $...$& $0$& $0$& $0$&  $...$ \\
     $carry:$ & $...$& $0$& $0$& $0$& $...$ \\
-    --------\\
+    \hline
     $2a+a$ & $...$& $0$&  $0$& $0$& $...$ \\
 \end{tabular}$\Rightarrow$ l-part stays l\\\\
 
@@ -387,56 +376,144 @@ If initial $carry=0$:
 \\\\
 \begin{tabular}{l|c c c c c c c|}
     $place:$ & $...$& $m+4$&$m+3$&$m+2$& $m+1$& $m$ & $...$\\
-    --------\\
+    \hline
     $2a:$ & $...$& $1$& $0$& $1$& $0$& $1$& $...$\\
     $a:$ & $...$& $0$& $1$& $0$& $1$& $0$&  $...$ \\
     $carry:$ & $...$& $0$&$0$&$0$&$0$&$0$& $...$ \\
-    --------\\
+    \hline
     $2a+a$ & $...$& $1$&$1$&$1$&$1$&$1$& $...$ \\
 \end{tabular}\\$\Rightarrow$ A-part become t-Part
+
+Due to something initial carry of Alternation may be not zero but one, in this case Alsternation is notated as $A^*$ to show that it also has initial carry.
 \\If initial $carry=1$, it is passed across whole Alternator from right to the left:
-\\\\
+\\\\$A^*$
 \begin{tabular}{l|c c c c c c c|}
     $place:$ & $...$& $m+4$&$m+3$&$m+2$& $m+1$& $m$ & $...$\\
-    --------\\
+    \hline
     $2a:$ & $...$& $1$& $0$& $1$& $0$& $1$& $...$\\
     $a:$ & $...$& $0$& $1$& $0$& $1$& $0$&  $...$ \\
     $carry:$ & $...$& $1$&$1$&$1$&$1$&$1$& $...$ \\
-    --------\\
+    \hline
     $2a+a$ & $...$& $0$&$0$&$0$&$0$&$0$& $...$ \\
 \end{tabular}\\$\Rightarrow$ A-part become l-Part
 
 Alternations can get carry from right side if it stands right near t-Part or this carry is added via +1 in 3x+1
 
-\paragraph*{...on part right to separation zero:}
-Reminder: only parts that have one on right side can be most right part of the number. They are t (already checked) and A.
-\\Must not be forgotten that on part right to separation zero we can not forget +1. In this type of table Iwe write this +1 as initial carry (otherwise to the most right of the number there is no place to gather this carry)
-\\ We will notice Alternations with initial carry as Alternation with asterik: $A^*$
-\\
-$A^*$: \begin{tabular}{l|c c c c c c|}
+
+So, algorithm of getting part left to separation zero information after 3x(+1) is:
+\begin{enumerate}
+    \item Take 5-6 digits from the Part
+    \item Calculate 2x of the Part by shifting one position to the left with pulling appropriate digit on the left
+    \item adding initial carry (if there is any)
+    \item calculate 2x+x+carry
+    \item check if result is periodic
+\end{enumerate}
+
+
+\noindent General table:
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{l|c}
+        was before 3x(+1) & becomes after 3x(+1)\\
+        \hline
+        ...-l-...         & stays l \\
+        ...-t-...         & stays t \\
+        ...-A-l-...       & t-part  \\
+        ...-$A^*$-t-...   & l-part  \\
+    \end{tabular}
+    \label{table:inner_Part_changes}
+
+    \caption{Inner changes of Parts}
+\end{table}
+
+
+
+
+\subparagraph{3x+1 right to separation zero}
+
+Let's try to execute 3x+1 on part right to separation zero. Separation zero is literally most right zero in the number only one Part (so most right Part of the number) can participate in this.\\
+Since number must end with 1 to be odd l can not be most right Part of number and only Part types t and A are left. We can begin with number which ends with t-part. Here under digits place which they have in number is written:
+
+$a=(...other\ digits...)\overbrace{\underset{k}{1}...\underset{3}{1}\underset{2}{1}\underset{1}{1}}^{k\geq2}\Rightarrow 2a=(...other\ digits...)\overbrace{\underset{k+1}{1}...\underset{2}{1}}^{k}\underset{1}{0}$
+
+
+Initial carry is most right carry and is always equal to zero.
+Since we execute 3x\textbf{+1} and initial carry is always equal to zero we can write this +1 in carry.
+
+t: \begin{tabular}{l|c c c c c c|}
     $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
-    --------\\
-    $2a:$ & $...$&    $0$&  $1$&  $0$&  $1$& $0$\\
-    $a:$ & $...$&     $1$&  $0$&  $1$&  $0$& $1$ \\
-    $carry:$ & $...$& $+1$& $+1$& $+1$& $+1$& $\textcolor{red}{1}$ \\
-    --------\\
-    $2a+a$ & $...$&   $0$&  $0$&  $0$&  $0$& $0$ \\
-\end{tabular} \\$\Rightarrow$ $A^*$-Part become l-Part
-
-
-General tables:
-\\to the left side:
-\begin{tabular}{l|c}
-was before 3x(+1) & becomes after 3x(+1)\\
---------\\
-l & stays l\\
-t & stays t \\
-A (Alternations if they stand left to l-part and have no initial carry) & t-part \\
-$A^*$ (Alternations if they stand left to t-part and have initial carry) & l-part \\
+    \hline
+    $2a:$ & $...$& $1$& $1$& $1$& $1$ & $0$\\
+    $a:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
+    $carry+1:$ & $...$& $1$& $1$& $1$& $1$& $+1$ \\
+    \hline
+    $2a+a+1$ & $...$& $1$& $1$& $1$& $1$& $0$ \\
 \end{tabular}
 
+Calculating A: Since "initial carry" is always +1 when calclulating A changes from 3x+1 that is most right Part of the number we must consider it is $A^*$
 
-\paragraph*{Changes from 3x at seams:}
+A*: \begin{tabular}{l|c c c c c c|}
+    $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
+    \hline
+    $2a:$ & $...$& $1$& $0$& $1$& $0$ & $1$\\
+    $a:$ & $...$& $0$& $1$& $0$& $1$& $0$ \\
+    $carry+1:$ & $...$& $1$& $1$& $1$& $1$& $+1$ \\
+    \hline
+    $2a+a+1$ & $...$& $0$& $0$& $0$& $0$& $0$ \\
+\end{tabular} $\Rightarrow$ ...-l
+
+
+So, algorithm of getting part right to separation zero information after 3x+1 is:
+\begin{enumerate}
+    \item Take 5-6 digits from the Part
+    \item Calculate 2x of the Part by shifting one position to the left with pulling appropriate digit on the left
+    \item adding initial carry (if there is any)
+    \item calculate 2x+x+carry
+    \item check if result is periodic
+\end{enumerate}
+
+\noindent General table:
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{l|c}
+        Was before 3x+1 & Becomes after 3x+1\\
+        \hline
+        ...-(t$>$2)     & ...-(t-1)-(A=1) (looks as $\underline{...11110}$) \\
+        ...-l-(t=2)     & ...-l-(A=4) (???OR??? ...-l-(A+2)) (looks as $\underline{...00011}\rightarrow \underline{...001010}$) \\
+        ...-A-(t=2)     & ...-l-(A=2) (???OR??? ...-l-A) (looks as $\underline{...10101011}\rightarrow \underline{...0000010}$) \\
+        ...-$A^*$   & l-part                                          \\
+    \end{tabular}
+    \label{table:right_Part_changes}
+    \caption{Changes of most right Part}
+\end{table}
+
+
+
+
+
+
+
+
+
+% \paragraph*{...on part right to separation zero:}
+% Reminder: only parts that have one on right side can be most right part of the number. They are t (already checked) and A.
+% \\Must not be forgotten that on part right to separation zero we can not forget +1. In this type of table Iwe write this +1 as initial carry (otherwise to the most right of the number there is no place to gather this carry)
+% \\ We will notice Alternations with initial carry as Alternation with asterik: $A^*$
+% \\
+% $A^*$: \begin{tabular}{l|c c c c c c|}
+%     $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
+%     \hline
+%     $2a:$ & $...$&    $0$&  $1$&  $0$&  $1$& $0$\\
+%     $a:$ & $...$&     $1$&  $0$&  $1$&  $0$& $1$ \\
+%     $carry:$ & $...$& $1$& $1$& $1$& $1$& $\textcolor{red}{+1}$ \\
+%     \hline
+%     $2a+a$ & $...$&   $0$&  $0$&  $0$&  $0$& $0$ \\
+% \end{tabular} \\$\Rightarrow$ $A^*$-Part become l-Part
+
+
+
+
+\paragraph*{Changes from 3x at seams when both Parts are left to separation zero:}
 
 Seams are areas directly between neighbour Parts. Some of them can also be influenced by +1, but they will be described later. Here we will focus on usual 3x(+1) seams.
 Seams can have any 
@@ -454,12 +531,12 @@ In this table vertical line shows initial stand of Y and Z.
 
 l-t:
 \begin{tabular}{l|c c c c c c | c c c c c c}
-    part relative to x (not 2x) : & $...$& $l$& $l$&$l$&$l$&        $t$&$t$&$t$&$t$& $...$\\
-    --------\\
+    part relative to x (not 2x) : & $...$& $l$& $l$&$l$&$l$&$l$&        $t$&$t$&$t$&$t$&$t$& $...$\\
+    \hline
     multiplied by 2: &              $...$& $0$& $0$& $0$& $0$& $1$&      $1$& $1$& $1$& $1$& $1$& $...$\\
     insitial state: &               $...$& $0$& $0$& $0$& $0$& $0$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
     $carry:$ &                      $...$& $0$& $0$& $0$& $1$& $1$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
-    --------\\              
+    \hline              
     multiplied by 3 &               $...$& $0$& $0$& $0$& $1$& $0$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
 \end{tabular}
 
@@ -467,25 +544,212 @@ Can be noticed that in general nothing changed: still l on the left and t on the
 
 
 Table of seam changes:\footnote{Appendix caclculations???}
-\begin{tabular}{l|c}
-    seam before 3x(+1) & seam after 3x(+1)  \\
-    --------                                \\
-    t-l&t-l                                 \\
-    t-A&t-t                                 \\
-    t-$A^*$&(t-1)-(l+1)                     \\
-    l-t&(l-2)-(A=2)-t                       \\
-    l-A&(l-1)-(t+1)                         \\
-    l-$A^*$&(l-2)-(A=1)-(l+1)               \\
-    A-l&t-l                                 \\
-    $A^*$-t&l-t                             \\
-\end{tabular}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{l|c}
+        Seam before 3x(+1) & Seam after 3x(+1)              \\
+        \hline
+        ...-t-l-...       &...-(t-2)-(A=2)-l-...                      \\
+           ...-(t=3)-l-...       &(...-(A+1)-l-...   ????OR?????)  ...-(A=3)-l-... \\
+        ...-t-A-...       &...-t-t-... $\rightarrow$ t      \\
+        ...-t-$A^*$-...   &...-(t-1)-(l+1)-...              \\
+        ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
+            ...-(l=3)-t-...       &...-A-t-...        (????OR????? ...-(A=3)-t-...) \\
+        ...-l-A-...       &...-(l-1)-(t+1)-...              \\
+        ...-l-$A^*$-...   &...-(l-2)-(A=1)-(l+1)-...        \\
+        ...-A-l-...       &...-t-l-...                      \\
+        ...-$A^*$-t-...   &...-l-t-...                      \\
+    \end{tabular}
+    \caption{Changes of Parts on their seams}
+    \label{table:seam_changes}
+\end{table}
 
-3 seams of type $l-*$ are especially interesting because they simulate the open zero environement left to the number and can be used to perdict number changes at its left side. Since number is unable to "grow" to the right it can only be longer through left side, which raises special interest since we want to proof that it does not grow but that it shrinks (\eqref{eq:real problem}). All 3 seams type $l-*$ are unfortunately for us make number longer, it can be seen with lowering endless space to the left of the number by 1 and 2. This is the only way we will interact to the space to the left of the number.
+
+3 seams from Table \ref{table:seam_changes} of type $l-*$ are especially interesting because they simulate the open zero environement left to the number and can be used to perdict number changes at its left side. So they can be adapted to changes of most left Part of number.
+
+Since now it becomes very hard to define which parts converts to which and whoch parts are being spawned, so we will update our notation: ???TODO???
+
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{l|c}
+        Left border before 3x+1 & Left border after 3x+1      \\
+        $_at$-...       &(A=2)-$_at$-...                      \\
+        $_aA$-$_bl$-...     &($_at$+1)-$_bl$-...              \\
+        $_aA^*$-$_bt$-... &(A=1)-($_al$+1)-$_bt$-...          \\
+    \end{tabular}
+    \label{table:left_Part_changes}
+    \caption{Changes of most left Parts}
+\end{table}
+
+
+    
+t-A(*)-t $\rightarrow$ t-l-t ????
+
+t-1 l-1 will not become A????
+
+
+% 1111111100000000000111111010101010000001010101011111110101010101 -> 101111110100000000010111101111111110000100000000011111100000000000
+
+
+% Example: ??????TODO????????
+% Given number is $70093999087743$, which number will it be after $f(x)$?
+
+% Converting to binary and defining its Configuration:\\
+% $70093999087743=\\
+% \underline{\overbrace{11111111}^t\overbrace{00000000000}^l\overbrace{111111}^t\overbrace{01010101}^A\overbrace{000000}^l\overbrace{10101010}^A\overbrace{1111111}^t}$\\
+% Its Configuration is: t-l-t-A-l-t
+% \\, so in accordance to tables Table \ref{table:seam changes} and Table \ref{table:inner_Part_changes} following changes will happen:
+
+% % Seam before 3x(+1) & Seam after 3x(+1)              \\
+% %         \hline
+% %         ...-t-l-...       &...-(t-2)=(A=2)-l-...                      \\
+% %         ...-t-A-...       &...-t-t-... $\rightarrow$ t      \\
+% %         ...-t-$A^*$-...   &...-(t-1)-(l+1)-...              \\
+% %         ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
+% %         ...-l-A-...       &...-(l-1)-(t+1)-...              \\
+% %         ...-l-$A^*$-...   &...-(l-2)-(A=1)-(l+1)-...        \\
+% %         ...-A-l-...       &...-t-l-...                      \\
+% %         ...-$A^*$-t-...   &...-l-t-...                      \\
+
+
+
+% \begin{tabular}{l|c}
+%     x & 3x(+1)                                        \\
+%     \hline
+%     \textbf{t}-...       &(A=2)-t-...                      \\
+%     ...-t-l-...       &...-(t-2)=(A=2)-l-...      \\
+%     ...-l-...   &...-l-...              \\
+%     ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
+%     ...-t-...       &...-t-...              \\
+%     ...-t-A-...   &...-t-t-... $\rightarrow$ t        \\
+%     ...-A-...       &...-t-...                      \\
+%     ...-A-l-...   &...-t-l-...                      \\
+%     ...-l-...   &...-l-...              \\
+%     ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
+% \end{tabular}
+
+% And acoording to Table \ref{table:left_Part_changes} and Table \ref{table:right_Part_changes}:
+% \begin{tabular}{l|c}
+%     x & 3x+1                                        \\
+%     \hline
+%     t-...       &...(A=2)-t-...      \\
+%     ...-t       &...-(t-1)-(A=1)...            \\
+% \end{tabular}
+
+% Taking into account all 4 types of changes:
+% \begin{tabular}{l|c}
+%     x & 3x(+1)                                        \\
+%     \hline
+%     \textbf{t}-...       &(A=2)-t-...                      \\
+%     ...-t-l-...       &...-(t-2)-(A=2)-l-...   \\
+%     ...-l-...   &...-l-...              \\
+%     ...-l-t-...       &...-(l-2)-(A=2)-t-...          \\
+%     ...-t-...       &...-t-...              \\
+%     ...-t-A-...   &...-t-t-... $\rightarrow$ t        \\
+%     ...-A-...       &...-t-...                      \\
+%     ...-A-l-...   &...-t-l-...                      \\
+%     ...-l-...   &...-l-...              \\
+%     ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
+% \end{tabular}
+
+% so it will become: (A=2)-t-(A=2)-l-(A=2)-t-t-l-
+
+
+
 
 Now we have 3 tables that shows us all 3 types of changes number may have: to the left of division zero, to the right of division zero inside parts and to the right of division zero on the seams, except we did not include when zeroes in the right on the number dissaear due to division by 2.
 
 Now we are able to handle not number itself, but only its Configuration since behaviour of the number is mostly independent from lengths of the elements. In rare cases it is possible that after 3x(+1) length of some Part will reach zero and it will make problems but we tend to speak about big numbers with a lot of digits. Nevertheless thid cases can be analysed separately.
 
+
+\subsection*{Development of number with use of its Configuration}
+
+\subparagraph{Consequences of 3x+1 changes in most left and most right Parts}
+
+Table of changes in most left and most right parts:\footnote{Appendix caclculations???}\\
+\begin{tabular}{l|c}
+    Border before 3x+1 & Border after 3x+1        \\
+    \hline
+    ...-($_at\geq$3)       &...-($_at-1$)-(A=1)                  \\
+    ...-$_al$-(t=2)       &...-($_al-2$)-(A=4)                  \\
+    ...-$_aA^*$-(t=2)       &...-($_al$)-(A=2)                  \\
+    ...-Z-$_al$-$_bA^*$   &...-Z-($_al-2$)-(A=1)-($_bl$+1)        \\
+    ...-Z-$_at$-$_bA^*$   &...-Z-($_at$-1)-($_al$+1)          \\
+    \hline
+    $_at$-...       &(A=2)-$_at$-...                      \\
+    $_aA$-$_bl$-...     &($_at$+1)-$_bl$-...                        \\
+    $_aA^*$-$_bt$-... &(A=1)-($_al$+1)-$_bt$-...                  \\
+\end{tabular}
+
+After 3x+1 operation x/2 will always happen, so it can also be included. It influences only most right Part ($Z$ is arbitrary neighbour part left to most right Part):\\
+
+\begin{tabular}{c|c c}
+    
+    Right border before 3x+1 & 
+    After 3x+1& After 3x+1 and x/2 (until it \underline{can} be odd)\\
+    \hline
+    ...-($_at\geq$3)       &...-($_at-1$)-(A=1)             &...-($_at$-1)     \\
+    ...-Z-$_al$-(t=2)       &...-($_al-2$)-(A=4)            & ...-Z    \\
+    ...-$_aA^*$-(t=2)       &...-($_al$)-(A=2)              &...-$_al$-(A=1)    \\
+    ...-Z-$_al$-$_bA^*$   &...-Z-($_al-2$)-(A=1)-($_bl$+1)  & -Z-$_al$-(A=1)      \\
+    ...-Z-$_at$-$_bA^*$   &...-Z-($_at$-1)-($_al$+1)        & -Z-($_at-1$)            \\
+\end{tabular}
+
+\noindent Most left Part is not affected by +1.
+\noindent Now let's look on changes in line length which occur due to those operations on borders:\\
+
+
+\begin{tabular}{c|c c}
+    
+    Border before 3x+1 & After 3x+1 and x/2& Change in length of whole number \\
+    ...-(t$\geq$3)        &  ...-(t-1)     & $|x|-1$           \\
+    ...-Z-l-(t=2)       &....-Z      &$|x|-(l+2)$                \\
+    ...-$A^*$-(t=2)       &...-l-(A=1) &$|x|-1$                 \\
+    ...-Z-$_al$-$A^*$   & -Z-$_al$-(A=1)       &$|x|-(A^*-1)$        \\
+    ...-Z-$_at$-$A^*$   & -Z-($_at$-1)         &$|x|-(A^*+1)$        \\
+    \hline
+    $_at$-...       &(A=2)-$_at$-...      & $|x|+2$           \\
+    $_aA^*$-$_bl$-...     &($_at$+1)-$_bl$-...        & $|x|+1$           \\
+    $_aA$-$_bt$-... &(A=1)-($_al$+1)-$_bt$-...  & $|x|+2$           \\
+\end{tabular}
+
+
+Since number is unable to "grow" to the right it can only be longer through left side, which raises special interest since we want to proof that it does not grow but that it shrinks (\eqref{eq:real problem}) and given in table above $|x|$+2 $|x|$+1 $|x|$+2 are only growths that number can have. This is the only way we will interact to the space to the left of the number.
+Nice is that after 3x+1 number can maximally grow by $|x|$+2, taking into account also next x/2 it is $|x|$+1 in 2 steps.
+
+Most noticable part of this table is $|x|$-($A^*$), which says that when numbers right side is ...-(A=3) it will surely shrnk if its left side is A-l-..., and if ...-(A$\geq4$) it will shrink with any left side.
+
+
+
+It is possible to observe pattern $_at$-Z-$\rightarrow$($_bA$=2)-$_at$-Z-$\rightarrow$($_cA$=1)-($_bl$+1=3)-$_at$-Z-$\rightarrow$(1101011111...)($_ct$+1=2)-$_bA$-$_at$-Z-... = (t=2)-Y-..., when Y-...:=(A=2)-$_at$-Z-... which means that is left side is separated by separation zero before normal lengh addition pattern is +2,+1,+2,+2,+1,+2,+2,... or generally +5 between any pair of 3x+1 operations that have two 3x+1 operations between them. Taking into account unavoidable -1 after each 3x+1 we conclude that any pair of 3x+1 operations that have two 3x+1 operations inbetween must have -3 due to -A configurations to satisfy \eqref{eq:real problem}. It can be achieved in such ways:
+\begin{itemize}
+    \item have at least once number with configuration -(A=3) inbetween
+    \item have at least twice numbers with configuration -(A=2) inbetween
+\end{itemize}
+Most unlucky development happends when if we register right after 3x+1 right after 3 next 3x+1 we have $|x|+2$ , it happens when after each 3x+1 we have single x/2, so each time number ended with -t.
+
+Now let's look on development of most right Part when it :
+
+
+
+It already can be seen that in worst-case scenario
+
+\begin{table}[h!]
+    \flushleft
+\tiny \begin{tabular}{c|c c c}
+    Number shown&\multicolumn{2}{c}{Right side of the number}\\
+    $x$                                   & -Z-l-A*-(t=2)                          & -Z-t-A*-(t=2)                                 &-Z-l-(t=2) \\\\
+    $f(x)$                                & -Z-l-l-(A=2)                           & -Z-t-l-(A=2)                                              \\
+    $f(x)/2^{(m_1)}$                        & -Z-l-l-(A=1)                           & -Z-t-l-(A=1)                                              \\\\
+    $f(f(x)/2^{(m_1)})$                     & -Z-l-(l-1)-(l=1) $\rightarrow$ -Z-(l+1)& -Z-t-(l-1)-(l=1) $\rightarrow$ -Z-(l+1)                   \\
+    $f(f(x)/2^{(m_1)})/2^{(m_2)}$             & -Z-l                                   & -Z-t                                                      \\\\
+    $f(f(f(x)/2^{(m_1)})/2^{(m_2)})$          &  \\
+    $f(f(f(x)/2^{(m_1)})/2^{(m_2)})/2^{(m_3)}$  &  \\
+    \hline
+    Change of length from $f(x)$ to last step:
+\end{tabular}
+\end{table}
 
 
 \end{document}
