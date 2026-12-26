@@ -2,105 +2,150 @@
 \usepackage{amssymb}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+
+% status of the statements (Definition, Lemma, ..., Remark share one counter)
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+% letters on a seam; the arrow shows the direction in which the information goes
+\newcommand{\lamL}{\overleftarrow{\lambda}}
+\newcommand{\lamR}{\overrightarrow{\lambda}}
+\newcommand{\LamL}{\overleftarrow{\Lambda}}
+\newcommand{\LamR}{\overrightarrow{\Lambda}}
+\newcommand{\HL}{\overleftarrow{H}}
+\newcommand{\HR}{\overrightarrow{H}}
+% the two parts of a cut (Sections on GX and GY)
+\newcommand{\GX}{\mathit{GX}}
+\newcommand{\GY}{\mathit{GY}}
 
 \begin{document}
 
-Ich bedanke Ihnen herzlich dass Sie an meine Arbeit angwewndet hatte, aber ehrlich gesagt sie ist kaum lesbar. Nicht nur weil ich LaTeX 2tes Mal in meinem Leben nutze sondern auch weil meine Faehigkeiten etwas in English auszudruecken zumindest uengenuegend sind.
-
-\title{Proof of Collatz problem}
-\author{Vladislav SHEREMET\\(sheremetvladislav@gmail.com)}
+\title{Proof of the Collatz problem}
+\author{Vladislav SHEREMET\\(v.sheremet@hm.edu with use of Claude)}
 \maketitle
 
 
 $ \mathbb{N}:=\{1,2,3,...\} $
 \\
 
-Following text has no negative numbers, so operator $|n|$ will be used to define amount of digits in integer $n$
+The following text contains no negative numbers, so the operator $|n|$ will be used to denote the number of digits of the integer $n$.
 
-With overline operator ($\overline{abcde...} (a,b,c,d,e,...\in \{0,1,2,3,4,5,6,7,8,9\}\land a\neq 0)$) number can be expresssed as list of digits respecting order of digits. Example:$(a=2 \land b=3 \land c=0)\Rightarrow230=\overline{abc}$
+With the overline operator ($\overline{abcde...} (a,b,c,d,e,...\in \{0,1,2,3,4,5,6,7,8,9\}\land a\neq 0)$) a number can be expressed as the list of its digits in their order. Example: $(a=2 \land b=3 \land c=0)\Rightarrow230=\overline{abc}$
 
 \section*{Problem}
 
 \begin{equation} \label{eq:f}
 f: \mathbb{N} \to \mathbb{N} , x \mapsto \left \{ \begin{array}{cl}
-    x/2 & :  \mid x \\
+    x/2 & : 2\mid x \\
     3x+1 & : 2\nmid x
     \end{array} \right \};
 \end{equation}
 
+For $x_{\mathrm{start}}\in\mathbb{N}$ the Collatz sequence is defined recursively:
 \begin{equation} \label{eq:Collatz}
-    \forall x_1\in\mathbb{N} :Collatz(x_1):=((x_n)^\infty_{n=1}:( \forall i\in\mathbb{N}:x_i:=f(x)))
+    x_1:=x_{\mathrm{start}},\qquad x_{n+1}:=f(x_n)\quad(n\geq 1),\qquad Collatz(x_{\mathrm{start}}):=(x_1,x_2,x_3,\dots).
 \end{equation}
+So $Collatz(x_{\mathrm{start}})_i=x_i$; the terms of a Collatz sequence are indexed from 1.
 
 
-To prove that:
+To be proved:
 \begin{equation} \label{eq:problem}
     \forall x_{start}\in\mathbb{N} \exists i\in\mathbb{N}:Collatz(x_{start})_i=1
 \end{equation}
 
-\section*{Proof}
+\newpage
+\tableofcontents
 
-We will focus on cases when $x_1 \neq 1$. Also can be noticed that numbers that we will operate with should be big, since the fact that \eqref{eq:problem} is correct for small numbers can be proved by hand.
+\section*{Structure of the text and status of the statements}
 
-\subsection*{Introducing binary numbers}
+\textbf{Part I} (Sections \ref{sec:binary}--\ref{sec:maps}) contains only the apparatus: the notations and the definitions, in the order in which they build on each other, and the few elementary facts without which a definition would not be well defined (that the binary expression of a number and its division into elements are unique). The notions are: binary numbers, places, the Syracuse function and the reduced problem (Section \ref{sec:binary}); elements, seams, the configurations $C$, $\widetilde C$, $\widehat C$ and the classes of lengths (Section \ref{sec:elements}); groups, the sign (input) of an element, the right and the left letter, pairs, alphabets and lists (Section \ref{sec:groups}); abstract configurations of degree $n$, the maps and the division of a number into $\GX$ and $\GY$ (Section \ref{sec:maps}).
 
-Each number with base 10 can be expressed as number with base 2.\footnote{Proof???} All numbers with base 10 will be written as usual and all numbers in base 2 will be underscored.
+\textbf{Part II} (Sections \ref{sec:step}--\ref{sec:gxgy}) contains the statements and their proofs, again in the order in which they use each other. Everything about one step follows from one rule for the digits of $3x+1$, the digit rule \eqref{eq:digit_rule}: it gives the protocol between elements (Table \ref{table:input}) and the rule of blocks (Lemma \ref{rule:blocks}, Table \ref{table:blocks}); reading the blocks gives the changes of the elements (Table \ref{table:long_lengths}), the reading of two pieces together (Table \ref{table:gluing}), the changes on the seams (Tables \ref{table:seam_changes} and \ref{table:seam_changes_full}), at the left border (Table \ref{table:left_Part_changes}) and at the right border (Table \ref{table:right_border}). No other table is used. Then follow the properties of groups (Section \ref{sec:group_props}), the length of the number (Section \ref{sec:development}), the properties of the maps (Section \ref{sec:map_props}) and of the division into $\GX$ and $\GY$ (Section \ref{sec:gxgy}). Appendix \ref{sec:appendix} collects the checks with numbers, Appendix \ref{sec:appendix_alphabets} the proofs about the alphabets and the classes.
 
-$\underline{1101}=13;\underline{10}=2$
+Statements are marked as Lemma, Proposition, Theorem or Corollary (proved in the text), Conjecture (not proved) or Remark (observations, examples and the status of a method). Observations and checks with numbers are not used as proofs. The reduced problem \eqref{eq:real problem}, equivalently \eqref{eq:compensation}, is \textbf{not proved} in this text.
 
-\noindent 
-In the following text all elements of the numbers will be written in binary.
+\part{Apparatus}
 
-\subsubsection*{Redefenition of the problem}
+\section{Binary numbers, the Syracuse function and the reduced problem}\label{sec:binary}
 
-Since 1 is the smallest natural number, \eqref{eq:problem}  will always be true if we are able to show that for each term of any Collatz sequence there is always an subsequent term that is smaller than current one.
+We will focus on cases where $x_1 \neq 1$. It can also be noticed that the numbers we operate with should be big, since the fact that \eqref{eq:problem} is true for small numbers can be checked by hand.
 
-$\forall n\in\mathbb{N}:n\geq 1 \\\Rightarrow  (\eqref{eq:problem} \Leftrightarrow  $
+\subsection{Binary numbers}
 
+Each number in base 10 can be expressed as a number in base 2, and this expression is unique.\footnote{This is a standard fact of elementary number theory; a reference to a work with its proof is needed.} All numbers in base 10 will be written as usual, and all numbers in base 2 will be underlined: $\underline{1101}=13$, $\underline{10}=2$. In the following text all elements of the numbers will be written in binary.
+
+The \textbf{places} of a binary number are counted from 0 at the right end, and the digit of $x$ at place $i$ is $x_i$, so $x=\sum_{i\geq 0}x_i2^i$. The most left digit of a number is 1.
+
+\label{rule:left_space}Generally, the part to the left of the most left one of the number is not considered part of the number, but this space outside the number will be used for some operations: the places higher than the number hold zeros, the \textbf{zeros left of the number}. Unless mentioned otherwise, these places are ignored.
+
+$\textcolor{gray}{...00000000000}101000001101...00010$
+
+The two operations of \eqref{eq:f} look as follows for binary numbers.
+\begin{itemize}
+    \item Division: when a binary number is even, it ends with zero, and all digits just shift one position to the right, removing the zero on the right.\footnote{If $x=\sum_{i\geq 0}a_i2^i$ with $a_0=0$, then $x/2=\sum_{i\geq 0}a_{i+1}2^i$.} Example: $\underline{1010010}/2=\underline{101001}$.
+    \item 3x+1: when a binary number is odd, it ends with one.\footnote{$x=a_0+2\sum_{i\geq 1}a_i2^{i-1}$, so $x$ is odd if and only if $a_0=1$.} Multiplication by 2 is \textbf{shifting one position to the left} with the addition of a zero on the right,\footnote{$2\sum_{i\geq 0}a_i2^i=\sum_{i\geq 0}a_i2^{i+1}$: every digit moves one place up, and place 0 gets the digit 0.} so $3x+1=2x+x+1$ is calculated by adding $x$ shifted by one place to $x$ and 1. Example: $\underline{1010010}\cdot 2=\underline{10100100}$.
+\end{itemize}
+
+\subsection{Syracuse function}\label{sec:syr_binary}
+
+For an odd $x$ the number $3x+1$ is even (Section \ref{sec:plus_one}), and divisions by 2 follow until the number is odd again. So it is convenient to join 3x+1 and all divisions that follow it into one operation.
+
+For a natural number $m$ the \textbf{2-adic valuation} $\nu_2(m)$ is the largest $n$ such that $2^n\mid m$. Example: $\nu_2(40)=3$, since $40=2^3\cdot 5$. By the rule of division, $\nu_2(m)$ is the number of zeroes at the right end of $m$: $\nu_2(\underline{101000})=3$.
+
+For an odd number $x$ the \textbf{Syracuse function} is \begin{equation}\label{eq:syr}
+    \mathrm{Syr}(x):=\frac{3x+1}{2^{\nu_2(3x+1)}}.
+\end{equation} This name and notation are common in the literature on the Collatz problem. $\mathrm{Syr}(x)$ is the next odd number after $x$ in the Collatz sequence, and $n=\nu_2(3x+1)\geq 1$ is the number of divisions after 3x+1. In binary, $\mathrm{Syr}$ is 3x+1 followed by the removal of all zeroes at the right end.
+
+One application of $\mathrm{Syr}$ is called a \textbf{step}. The odd terms of a Collatz sequence are denoted by another letter, $y$, and indexed from 0: $y_0$ is the first odd term, $y_{k+1}=\mathrm{Syr}(y_k)$ for $k\geq 0$, and $n_{k+1}=\nu_2(3y_k+1)$ is the number of divisions in step $k+1$; $N_k=n_1+\dots+n_k$. So the index of $y_k$ is the number of steps made, that is the time, while the index of $x_i$ counts the terms of the Collatz sequence from 1. Since $\mathrm{Syr}(1)=1$, a Collatz sequence reaches 1 if and only if the sequence of its odd numbers reaches 1. In the following text mostly this sequence of odd numbers is considered.
+
+A place of $y$ is identified with the same place of $3y+1$ and, after the divisions, with the place $\nu_2(3y+1)$ lower of $\mathrm{Syr}(y)$. The places of $3y+1$ above the places of $y$ are said to be \textbf{built at the left end}.
+
+\subsection{Redefinition of the problem}
+
+Since 1 is the smallest natural number and $f(1)=4$, $f(4)=2$, $f(2)=1$, the statement \eqref{eq:problem} is equivalent to: every term of a Collatz sequence that is bigger than 1 is followed by a smaller term,
 \begin{equation} \label{eq:smaller general}
-    (\forall x_1,i\in \mathbb{N}\exists j\in\mathbb{N}:Collatz(x_1)_i>Collatz(x_1)_j)
+    \forall x_1,i\in \mathbb{N}:\ \big(Collatz(x_1)_i>1\ \Rightarrow\ \exists j>i:\ Collatz(x_1)_j<Collatz(x_1)_i\big).
 \end{equation}
+Indeed, if \eqref{eq:smaller general} holds, then starting from $x_1$ one finds terms $x_1>x_{j_1}>x_{j_2}>\dots$; a strictly decreasing sequence of natural numbers is finite, and it can stop only at a term equal to 1. Conversely, if $x_k=1$, then every term $x_i>1$ with $i<k$ is followed by $x_k<x_i$, and the terms after $x_k$ are $4,2,1,4,2,1,\dots$, where 4 and 2 are followed by smaller terms. The condition $Collatz(x_1)_i>1$ can not be left out: no term is smaller than 1.
 
-$ ) $
+If one number has more digits than another one, the first number is bigger; the converse does not hold.
 
-Numbers have some amount of digits, if one number has more digits than second one it means that first number is for sure bigger than second one.\footnote{Proof???} It also applies for binary numbers
-
-$
-    (\forall a,b\in\mathbb{N}\exists d_a,d_b\in\mathbb{N}:a\overset{def d_a}{=}\underline{\overbrace{101.....01}^{d_a}}\land b\overset{def d_b}{=}\underline{\overbrace{100.....11}^{d_b}}):
-    (d_a>d_b\Leftrightarrow a>b)
-$
-
-or using $|n|$ operator simply
+\begin{lemma}\label{lem:digits}
+For $a\in\mathbb{N}$ with $|a|$ binary digits, $2^{|a|-1}\leq a<2^{|a|}$. Hence
 \begin{equation} \label{eq:lenghs of nums}
-    \forall a,b\in\mathbb{N}:(|a|>|b|\Leftrightarrow a>b)
+    \forall a,b\in\mathbb{N}:\ |a|>|b|\ \Rightarrow\ a>b .
 \end{equation}
+\end{lemma}
+\noindent\textit{Proof.} The most left digit of $a$ is 1 at place $|a|-1$, and no digit stands higher; so $2^{|a|-1}\leq a\leq\sum_{i=0}^{|a|-1}2^i=2^{|a|}-1$. If $|a|>|b|$, then $a\geq 2^{|a|-1}\geq 2^{|b|}>b$. $\square$
 
-,so combining \eqref{eq:smaller general} and \eqref{eq:lenghs of nums} we conclude that proving that for each term of any Collatz sequence there is always an subsequent term that has smaaller amount of digits than current one is enove to prove Collatz problem itself.
+\noindent The converse of \eqref{eq:lenghs of nums} is false: $a=\underline{1010}=10$ and $b=\underline{1001}=9$ have $a>b$, but $|a|=|b|=4$. So \eqref{eq:lenghs of nums} is a sufficient condition for $a>b$, not an equivalence.
 
-
-
+Combining \eqref{eq:smaller general} and \eqref{eq:lenghs of nums}: if every term bigger than 1 is followed by a term with fewer binary digits, then it is followed by a smaller term, and \eqref{eq:problem} holds. Therefore it is enough to prove
 \begin{equation} \label{eq:real problem}
-    (\forall x_1,i\in \mathbb{N}\exists j\in\mathbb{N}:(j>i\land |Collatz(x_1)_i|>|Collatz(x_1)_j|))
+    \forall x_1,i\in \mathbb{N}:\ \big(Collatz(x_1)_i>1\ \Rightarrow\ \exists j>i:\ |Collatz(x_1)_j|<|Collatz(x_1)_i|\big).
 \end{equation}
+(By the argument given for \eqref{eq:smaller general}, \eqref{eq:real problem} is even equivalent to \eqref{eq:problem}, but only the direction ``\eqref{eq:real problem} $\Rightarrow$ \eqref{eq:problem}'' is used.) An even term is followed by a term with one digit fewer, so only the odd terms matter. The following text develops tools for a proof of \eqref{eq:real problem}; the proof is not complete.
 
-% Since our number has limited length amount of numbers that is following current number and that have same length as current one is limited. Instead of line: $x\rightarrow$ number with length bigger or equal to $x\rightarrow$number with length bigger or equal to $x\rightarrow$number with length bigger or equal to $x\rightarrow$...number with length smaller than $x$\\
-% we can use:$x\rightarrow$ number with length bigger than $|x|\rightarrow$first number with length equal to $x\rightarrow$number with length bigger than $|x|\rightarrow$ number with length bigger than $|x|\rightarrow$second number with length equal to $x\rightarrow$...last number with length equal to $x$. And since this point we apply \eqref{eq:semi real problem} to this last number with length equal to $x$, none of numbers following it will have length equal to $|x|$: LOOPS???
-% last number with length equal to $x\rightarrow$number with length bigger than $|x|\rightarrow$ number with length bigger than $|x|\rightarrow...\rightarrow$number with length smaller than $x$\\
+\section{Elements and configurations}\label{sec:elements}
 
-% So we transform \eqref{eq:semi real problem}:
-% \begin{equation} \label{eq:real problem}
-%     (\forall x_1,i\in \mathbb{N}\exists j\in\mathbb{N}:(j>i\land |Collatz(x_1)_i|\geq|Collatz(x_1)_j|))
-% \end{equation}
-
-In following text we will prove \eqref{eq:real problem}.
-
-\subsubsection*{Parts of binary number}
-
-To ease operations with numbers in binary form we will divide binary numbers in following parts:
+To simplify operations with numbers in binary form, we will divide binary numbers into the following elements:
 
 \begin{itemize}
-    \item Solids: Subsections of 2 or more ones and zeroes in the row
-    Notation: $S_i$ for general, $t_i , l_i$ for ones and zeroes respectfully, where $i\in\mathbb{N}$ is index
+    \item Solids: subsections of 2 or more equal digits (ones or zeroes) in a row.
+    Notation: $S_i$ in general, $t_i , q_i$ for ones and zeroes respectively, where $i\in\mathbb{N}$ is index
     \\$\underline{
         (...other\ digits...)0
         \overbrace{111...111}^{t_i}
@@ -108,648 +153,1183 @@ To ease operations with numbers in binary form we will divide binary numbers in 
     }$
     \\$\underline{
         (...other\ digits...)1
-        \overbrace{000...000}^{l_i}
+        \overbrace{000...000}^{q_i}
         1(...other\ digits...)
     }$
 
-    \item Alternations: Subsections that alternate between ones and zeroes or which are single zero or one
+    \item Alternations: subsections that alternate between ones and zeroes, or that consist of a single zero or one.
     Notation: $A_i$
     \\$\underline{
         ...\overbrace{...11}^{S}
-        \overbrace{0101010...10101}^{t_i}
+        \overbrace{0101010...10101}^{A_i}
         \overbrace{00...}^{S}...
     }$
     \\$\underline{
         ...\overbrace{...11}^{S}
-        \overbrace{0}^{t_i}
+        \overbrace{0}^{A_i}
         \overbrace{11...}^{S}...
     }$
 
 \end{itemize}
 
-Parts of number stand in number after each other, they have no spaces between each other. This list of Parts in correct order is called \textbf{Configuration of the number} (can be without definition of lengths).
+The elements of a number stand directly one after another, with no gaps between them. A \textbf{seam} is the border between two neighbouring elements. The notations themselves are numbers that give the number of digits that the elements contain: the \textbf{length} of the element. It is important to notice that all Solids must be selected first, before any Alternations. The \textbf{kind} of an element is $t$, $q$ or $A$.
 
-Notations themselves are numbers that define amount of numbers that they contain.
-
-Important to notice that firstly all Solids must be selected before any Alternations.
-
-It is not required to define if first or last eigit of any Alternation Part is one or zero since it can be defined from Configuration of the number that it desribes:
+\label{rules:marking}It is not necessary to specify whether the first or last digit of an Alternation is one or zero, since it can be determined from the Configuration of the number:
 \begin{itemize}
-    \item If Alternation is neighbour of $t$ it must beggin with 0 in the direction in which Part $t$ is. Example of wrong marking when Alternation neighbours ith $t$ and ends with 
+    \item If an Alternation is a neighbour of $t$, it must begin with 0 on the side where $t$ is. Example of wrong marking, where an Alternation neighbours $t$ but has 1 next to it:
         \\$\underline{
         \overbrace{...1111111}^{t_i}
         \overbrace{\textcolor{red}{1}010...}^{A}...
-        }$, 
-    \\instead only coorect way to mark this junction is
+        }$,
+    \\instead, the only correct way to mark this junction is
         \\$\underline{
         \overbrace{...11111111}^{t_i}
         \overbrace{\textcolor{green}{0}10...}^{A}...
         }$
-    
-    \item analogous with neighbouring if Alternation with $l$,
-    in number with Configuration ...-A-l-... most right digit must be one
-    \item Alternation can not neighbour with other Alternation, either they are separated with Solid length 2 or they are one Alternation
-    \item When Alternation is most left Part of number its most left digit must be one (this rule will change slightly in next chapters)
+
+    \item analogously for an Alternation neighbouring $q$:
+    in a number with Configuration ... A q ... the most right digit of A must be one
+    \item An Alternation can not neighbour another Alternation: either they are separated by a Solid (of length $\geq 2$), or they are one Alternation
+    \item When an Alternation is the most left element of the number, its most left digit must be one
 \end{itemize}
 
+\label{rule:odd}An odd number in binary form must have one as its most right digit. That means that the most right element of an odd number can not be $q$, and if the most right element is an Alternation, its most right digit must be one.
 
-
-
-Each binary number can be explicitly defined with configuration and lengths of parts.\footnote{Proof???}
-
+\begin{lemma}[Uniqueness of the decomposition]\label{lem:unique}
+Every binary number has exactly one division into elements, and different numbers have different exact configurations (Definition \ref{def:configurations}).
+\end{lemma}
+\noindent\textit{Proof.} The Solids are exactly the maximal runs of at least 2 equal digits, so they are decided by the digits. The remaining digits form maximal pieces between the Solids; in such a piece two neighbouring digits are always different, since otherwise they would belong to a run of length $\geq 2$. So these pieces are the Alternations. Conversely, the digits are decided by the exact configuration, read from the left: the most left digit is 1, a Solid consists of the digit of its kind, and an Alternation begins with the digit opposite to the last digit before it (with 1 at the left end) and then alternates. $\square$
 
 \noindent
 Example:
-$4575750857422533892=\\
+{\small$4575750857422533892=\\
 \underline{
     \overbrace{1111111}^{t_1}
-    \overbrace{00000000}^{l_1}
+    \overbrace{00000000}^{q_1}
     \overbrace{1010101}^{A_1}
-    \overbrace{00}^{l_2}
+    \overbrace{00}^{q_2}
     \overbrace{101}^{A_2}
-    \overbrace{00}^{l_3}
+    \overbrace{00}^{q_3}
     \overbrace{101010101010}^{A_3}
     \overbrace{11}^{t_2}
     \overbrace{0}^{A_4}
     \overbrace{111111}^{t_3}
     \overbrace{0101}^{A_5}
-    \overbrace{00000}^{l_4}
+    \overbrace{00000}^{q_4}
     \overbrace{1}^{A_6}
-    \overbrace{00}^{l_5}
-}\\$
-Here paramaters are: $t_1=7;l_1=8;A_1=7;l_2=2;A_2=3;l_3=2;A_3=12;t_2=2;A_4=1;t_3=6;A_5=4;l_4=5;A_6=1;l_5=2$
-\\Configuration of this number is:$ t-l-A-l-A-l-A-t-A-t-A-l-A-l$
+    \overbrace{00}^{q_5}
+}$}\\
+Here the parameters are: $t_1=7;q_1=8;A_1=7;q_2=2;A_2=3;q_3=2;A_3=12;t_2=2;A_4=1;t_3=6;A_5=4;q_4=5;A_6=1;q_5=2$
+\\The Configuration of this number is: $ t\ q\ A\ q\ A\ q\ A\ t\ A\ t\ A\ q\ A\ q$
 \\
-\\
-Can be noticed that amount of digits in whole number is equal to sum of its parts:
 
+The number of digits of the whole number is equal to the sum of the lengths of its elements:
 \begin{equation} \label{eq:sum of parts}
-    |x|=\sum_{i}t_i+\sum_{i}l_i+\sum_{i}A_i
+    |x|=\sum_{i}t_i+\sum_{i}q_i+\sum_{i}A_i
 \end{equation}
-Since terms that we operate with is never equal to 1 length of any term is always $\geq 2$
+Since the terms that we operate with are never equal to 1, the length of any term is always $\geq 2$.
 
-Generally part of number that is to the left of the most left one in the number is not considered part of number, but this space iutseide number will be used for some operations. If not mentioned, places that are higher than number itself are ignored.
+\begin{definition}[Classes of lengths]\label{def:classes}
+The seven \textbf{classes} of elements are
+\[
+A,\qquad (t=2),\ (t=3),\ (t\geq 4),\qquad (q=2),\ (q=3),\ (q\geq 4):
+\]
+an Alternation of any length forms one class, and a Solid is put into a class by its kind and by whether it has 2, 3 or at least 4 digits. (These are the classes for one step: by Section \ref{sec:elements_one_step} they decide the kinds of the elements after one step. Classes for more steps are defined in Appendix \ref{sec:appendix_alphabets}.)
+\end{definition}
 
-$\textcolor{gray}{...00000000000}101000001101...00010$\\\\
+\begin{definition}[Configurations]\label{def:configurations}
+Let $G$ be a number or a piece of it that consists of whole elements (a group, Section \ref{sec:groups}).
+\begin{enumerate}
+    \item The \textbf{Configuration} $C(G)$ is the sequence of the kinds $t$, $q$, $A$ of its elements from left to right, without lengths. Example: $t\ q\ A\ q$.
+    \item The \textbf{exact configuration} $\widetilde C(G)$ is the same sequence with the exact length of every element, written after the letter. Example: $t7\ q8\ A7\ q2$.
+    \item The \textbf{abstract configuration} $\widehat C(G)$ is the same sequence in which the length of every element is replaced by its class (Definition \ref{def:classes}). Example: $(t\geq 4)\ (q\geq 4)\ A\ (q=2)$. An abstract configuration in general is denoted by $\theta$.
+\end{enumerate}
+Two neighbouring elements are never of the same kind, so not every sequence of kinds or classes is a configuration.
+\end{definition}
 
-After passing $x$ through $f()$ some variables may become 0, it will be discussed below when we will handle operations between numbers.
+\section{Groups, signs and letters}\label{sec:groups}
 
-\subsubsection*{Operations on binary numbers}
+From here on the number is described by its configurations. The exact configuration $\widetilde C$ of a number defines the number uniquely (Lemma \ref{lem:unique}), so it also defines the exact configuration after a step. The theory below is a local theory of groups: it works with configurations and with the letters that pass between elements and groups, and not with the value of the number. (A group here is a piece of a Configuration, not a group in the sense of algebra.)
 
-In \eqref{eq:f}  2 operations on numbers are introduced, here is how they look on binary numbers:
+\subsection{Groups}
+
+A \textbf{group} is a combination of several elements standing directly one after another in the Configuration of the number. Example: in the Configuration $t\ q\ A\ q$ the combinations $t\ q$, $q\ A$, $A\ q$, $t\ q\ A$, $q\ A\ q$ and the whole $t\ q\ A\ q$ are groups. For a group $G$ two sizes are used: $\|G\|$ is the number of its elements, and $|G|$ is the number of its digits, that is the sum of the lengths of its elements, as for a number in \eqref{eq:sum of parts}.
+
+A group is called a \textbf{border group} if it contains the most right element of the number, otherwise it is a \textbf{non-border group}. A group containing the most left element of the number is a \textbf{left border group}. A non-border group is changed by 3x+1 only, while a border group is changed by the whole step $\mathrm{Syr}$, that is 3x+1 followed by the removal of the zeroes at the right end. A step of a non-border group means a step after which the number still has digits right of the group; in the step in which the rest of the number right of the group is removed, the group changes as a border group.
+
+The \textbf{time} of a group is measured in steps. For a non-border group the divisions in a step only shift the group to the right and do not change its Configuration. As in the tables below, a lowercase letter before an element ($_at$, $_bq$, \dots) marks the same element before and after a step.
+
+\label{rule:ownership}\textbf{Ownership.} After a step the digits of the number are read into elements again. When a number is divided into two neighbouring groups, a new element that appears on their seam, and an element that is joined from the two sides of the seam, belongs to the right one of them. In Section \ref{sec:two_groups} this rule is stated with the letters.
+
+\textbf{Cyclic groups.} A group is \textbf{cyclic} with period $p$ if after $p$ steps it has the same Configuration again. If all lengths of its elements are the same as before, the cycle is \textbf{true}; if lengths changed, the cycle is \textbf{false}. The changes of lengths during one period form the vector $d$. If some component of $d$ is negative, the group can repeat its cycle only a limited number of times, until this element becomes shorter than the lower bound of the group; the number of steps until then is its \textbf{lifetime}.
+
+\subsection{The sign of an element}\label{def:right_letter}
+
+In 3x+1 the most right place of an element receives two things: the digit $d$ that $2x$ shifts into it (the most left digit of its right neighbour; $d=0$ for the most right element of the number) and the carry $c$ from the places right of it ($c=1$ for the most right element of the number, because of the $+1$ in 3x+1).
+
+\begin{definition}[Sign]\label{def:sign}
+The \textbf{sign} $\varepsilon\in\{+,-\}$, or \textbf{input}, of an element in a step is $+$ if the carry $c$ into its most right place is 1, and $-$ if it is 0. It is written as an upper index on the right, for example $A^+$, $A^-$, $t^+$, $q^-$, or $A^{\varepsilon}$ in general; if it is unknown or does not matter, simply $A$. The \textbf{own sign} of $t$ is $+$ and that of $q$ is $-$.
+\end{definition}
+
+The digit $d$ does not have to be given, because the notation fixes it: the element right of a $t$ begins with 0, so $d=0$ for every $t$; the element right of a $q$ begins with 1, so $d=1$ for every $q$; and inside an Alternation only the carry matters. So $t^-$ and $t^+$ mean $d+c=0$ and $d+c=1$, $q^-$ and $q^+$ mean $d+c=1$ and $d+c=2$, $A^-$ means $d+c=0$, and $A^+$ means $d+c=1$ or $d+c=2$. The sum $d+c\in\{0,1,2\}$ is used only to calculate with digits. The sign is not a value that is added to something, but a message: for each of its two values the rules of Part II say how the element changes. Which sign every element receives is given by Lemma \ref{lem:protocol} (Table \ref{table:input}).
+
+\label{def:group_letters}The \textbf{input} of a group at a given moment is the sign of its most right element. A group with input $+$ or $-$ is notated as $G^+$ or $G^-$. The \textbf{output} of a group is the right letter (Section \ref{sec:two_groups}) that it gives to its left neighbour. After a step the Configuration of the number changes, so the same group can receive different letters at different moments.
+
+\subsection{Letters, pairs, alphabets and lists}\label{sec:two_groups}
+
+Let a group be divided into two neighbouring groups $G_1$ (left) and $G_2$ (right). The \textbf{reading} of a string of digits is its division into elements as in Section \ref{sec:elements}: every maximal run of at least 2 equal digits is a Solid, and the remaining digits form Alternations. In every step one letter passes through the seam between $G_1$ and $G_2$ in each direction; both are defined by the digits of $3x+1$.
+
+\begin{definition}[Letters]\label{def:letters}
 \begin{itemize}
-    \item Division: When binary number is even, it ends with zero and all digits just shift one position to the right with removal of zero on the right:\footnote{Proof???}
-\\Exmaple:$\underline{1010010}/2=\underline{101001}$
-\\\\In this case \eqref{eq:real problem} is obviously true.
-
-    \item 3x+1:When binary number is odd, it ends with one\footnote{Proof???}
-\\\\In next chapters only arrays staring with odd numbers will be discussed.
+    \item\label{def:right_letter_groups} The \textbf{right letter} $\lamL=(\varepsilon,\kappa)$ passes from $G_2$ to $G_1$. The \textbf{sign} $\varepsilon\in\{+,-\}$ is the input of $G_1$. The \textbf{gluing} $\kappa\in\{\cdot,\smile\}$ is $\smile$ if the digits of $3x+1$ directly on the two sides of the seam are equal, and $\cdot$ otherwise. The right letter is written as $+$, $-$, $+^{\smile}$ or $-^{\smile}$.
+    \item\label{def:left_letter} The \textbf{left letter} $\lamR$ passes from $G_1$ to $G_2$. It is an element: the most right element of the reading of the digits of $3x+1$ on all places left of the seam, the zeros left of the number included.
 \end{itemize}
+\end{definition}
 
-Odd number in binary form must have one as most right digit. That means that most right Part can not be $l$, and if most part is Alternations that its most right digit must be one. 
+With the letters the rule of ownership reads: the left letter belongs to $G_2$ if it is an Alternation, or if it is a Solid that is joined with the first digit of $G_2$, that is if $\kappa=\smile$; otherwise it stays in $G_1$. In the same way the most right element of the reading of the digits on the places of $G_2$ and left of them goes over to the right neighbour of $G_2$ if it is an Alternation or if it is joined with the first digit right of $G_2$.
 
-\subsection*{3x+1 with binary numbers}
+The left letter that a group receives from its left neighbour is written as an upper index on the left and the right letter as an upper index on the right, ${}^{\lamR}G^{\lamL}$, so both arrows point to the group that receives the letters. The arrow of a letter shows the direction in which it passes: $\lamL$ from right to left, $\lamR$ from left to right.
 
-$3x+1$ can be divided in multiplication and 2 additions:\\
-$3x+1=(2x+x)+1$
-\\ Before multiplication addition of 1 should be discussed
-\paragraph{Binary + 1}
+\begin{definition}[Letter, pair, alphabet and list]\label{def:alphabet}
+\begin{itemize}
+    \item A \textbf{letter} is the value that passes in one step in one direction: a left letter $\lamR$ or a right letter $\lamL$.
+    \item A \textbf{pair} $\lambda=(\lamR,\lamL)$ consists of a left letter and a right letter of the same step; by itself it is not tied to a seam. Two kinds of pairs are used. A \textbf{pair of a seam} consists of the two letters that pass through one seam in the two directions. A \textbf{pair of a group} consists of the two letters that act on one group from its two sides: $\lamR$ comes through its left seam and $\lamL$ through its right seam, so its two letters belong to two different seams. Lists of seams consist of pairs of a seam, lists of groups of pairs of a group.
+    \item The \textbf{alphabet} of a letter is the set of all values that are possible for it in principle: $\LamL$ for the right letter and $\LamR$ for the left letter. Every pair, of a seam or of a group, lies in $\LamR\times\LamL$. The \textbf{alphabet of a seam} $\Lambda\subseteq\LamR\times\LamL$ is the set of the pairs of a seam that really can occur in one step; a pair that can not occur does not belong to $\Lambda$. For a pair of a group the possible pairs depend on the group; for a group with abstract configuration $\theta$ they form the set $\mathcal U(\theta)$ (Section \ref{sec:map_groups}), which is in general not a subset of $\Lambda$. $\Lambda_\pm$ is the set of the combinations of a left letter and a sign that occur. The alphabets are given in Section \ref{sec:two_groups_props}.
+    \item A \textbf{list of a seam} $\mathfrak H=(\lambda_1,\dots,\lambda_s)$ is the sequence of the pairs that pass through one seam in $s\geq 1$ consecutive steps; every $\lambda_j$ belongs to $\Lambda$. Its two halves are $\HR(\mathfrak H)=(\lamR_1,\dots,\lamR_s)$, which goes to the right group, and $\HL(\mathfrak H)=(\lamL_1,\dots,\lamL_s)$, which goes to the left group.
+    \item A \textbf{list of a group} $H=(\lambda_1,\dots,\lambda_s)$ is the sequence of the pairs that act on one group in $s\geq 1$ consecutive steps, so both letters of every pair are directed at this group from its two sides. The group is then written ${}^{\HR}G^{\HL}$: $\HR$ is the half of the list of its left seam, and $\HL$ is the half of the list of its right seam. A list without further words is a list of a group.
+\end{itemize}
+\end{definition}
 
-Binary numbers by definition have only zeroes and ones. We will observe addition of numbers digit by digit.
+\begin{definition}[Classes of the left letter for one step]\label{def:letter_classes}
+For a group that is followed during $r=1$ step after it has received a left letter, the left letter is given by its class:
+\[
+(t=2),\ (t\geq 3),\ (q=2),\ (q\geq 3),\ (A=1),\ (A\geq 2).
+\]
+Inside a class the length of $\lamR$ changes only lengths, and it is written as in the tables, for example $(A-1)$ or $(t+1)$. That these are the right classes, and the classes for every number $r$ of steps, are proved in Appendix \ref{sec:appendix_alphabets} (Theorem \ref{thm:classes}).
+\end{definition}
 
-$\forall a,b\in\mathbb{N}\exists (m,n\in\mathbb{N},a_1,a_2,...,a_m,b_1,b_2,...,b_n\in \{0,1\}):\\
-a=\overline{a_m a_{m-1} ... a_1}\land b=\overline{b_n b_{n-1} ... b_1}$
-\\Let's define sum $a+b$:\\
-$c=a+b=\overline{a_p a_{p-1} ... a_1}$
+\section{Maps and the division into GX and GY}\label{sec:maps}
 
+This section defines two constructions. The maps put the developments of all groups up to a given size into one graph. The division into $\GX$ and $\GY$ follows two parts of a number through the Syracuse sequence. Unless said otherwise, the groups of the maps are non-border groups.
 
-By addition places are not fully isolated due to \textbf{carrying}, it can be illustrated with 2 tables:\\
-Place $i-1$ did not carry bit to place $i$:
-$$\forall i<min(m,n):$$
-\begin{tabular}{l c r}
-    & $a_i=0$ & $a_i=1$ \\
-    $b_i=0$ & $c_i=0 \land c_{i+1}=a_{i+1}+b_{i+1}$ & $c_i=1 \land c_{i+1}=a_{i+1}+b_{i+1}$ \\
-    $b_i=1 \land$ & $c_i=1 \land c_{i+1}=a_{i+1}+b_{i+1}$ & $c_i=0 \land c_{i+1}=a_{i+1}+b_{i+1} \mathbf{+1}$
-\end{tabular}
-\\\\ and place $i-1$ did carry bit to place $i$:
-$$\forall i<min(m,n):$$
-\begin{tabular}{l c r}
-    & $a_i=0$ & $a_i=1$ \\
-    $b_i=0$ & $c_i=1 \land c_{i+1}=a_{i+1}+b_{i+1}$ & $c_i=0 \land c_{i+1}=a_{i+1}+b_{i+1}\mathbf{+1}$ \\
-    $b_i=1 \land$ & $c_i=0 \land c_{i+1}=a_{i+1}+b_{i+1}\mathbf{+1}$ & $c_i=1 \land c_{i+1}=a_{i+1}+b_{i+1} \mathbf{+1}$
-\end{tabular}
+\subsection{\texorpdfstring{Abstract configurations of degree $n$}{Abstract configurations of degree n}}\label{sec:map_types}
 
-Now lets look on addition of arbitrary number $a$ and $1$.\\
+An abstract configuration (Definition \ref{def:configurations}) has \textbf{degree} $n$ if it has at most $2^n$ elements, and $\Theta_n$ is the set of the abstract configurations of degree $n$. Those of degree 0 are the single elements. An abstract configuration of degree $n+1$ consists of two of degree $n$ written one after another, its \textbf{halves}: they have the same number of elements, or the right half has one element more if the number of elements is odd. So the maps of a higher degree are built by putting groups together in pairs (Subsection \ref{sec:map_next}).
 
-The key point here is that addition and carrying chain will only stop when both numbers will have zero in current place. Since second addend is $1$ it has zeroes in all places except first one, so carrying chain can be stopped only by first number $a$.
+\subsection{\texorpdfstring{The map of groups of degree $n$}{The map of groups of degree n}}\label{sec:map_groups}
 
-In other words addition will continue until first zero of the $a$, $a$ can not begin with zero since it must be odd. As can be noticed that all ones before first zero in $a$ will be zeroes. 
+\noindent\textbf{One step.} Let a group $G$ receive in a step the pair $\lambda=(\lamR,\lamL)$. Then $T(G,\lambda)$ is the Configuration of what $G$ has become: the digits of $3x+1$ on its places are read, and the elements at its two seams are given to $G$ or to its neighbours by the rule of ownership (Section \ref{sec:two_groups}). If nothing is left of $G$, then $T(G,\lambda)=\varnothing$.
 
-It can be illustrated with column addition:
-\\
-Example:$a=\underline{10011}\Rightarrow$
-\begin{tabular}{l|c c c c c}
-    $a:$ & $1$& $0$& $0 (frist\ zero\ in\ a)$& $1$& $1$ \\
-    $1:$ & $0$& $0$& $0$& $0$& $1$ \\
-    $carry:$ & $0$& $0$& $1$& $1$& $-$ \\
-    $a+1$ & $1$& $0$& $1$& $0$& $0$ \\
-\end{tabular}
-\\Notice that left 2 digits of $a+1$ are equal to left 2 digits of $a$.
+\noindent\textbf{Division.} If $T(G,\lambda)$ has more than $2^n$ elements, it is divided into its two halves, and only the right half is followed further; if this half still has more than $2^n$ elements, it is divided again in the same way. This rule is called $\sigma_n$. The dropped left half acts on the kept half only through the left letters, which are free in the map of degree $n$ anyway; what is lost by dropping it is taken into account by a higher degree. The map depends on this rule: another rule gives other edges.
 
+\noindent\textbf{The map.} The \textbf{map of groups of degree $n$}, $M_n$, is the directed graph whose vertices are the abstract configurations of $\Theta_n$ and $\varnothing$. It has an edge $\theta\xrightarrow{\lambda}\theta'$ if in some number a group $G$ with $\widehat C(G)=\theta$ receives the pair $\lambda$ and the part of $T(G,\lambda)$ that $\sigma_n$ keeps has the abstract configuration $\theta'$, or is empty if $\theta'=\varnothing$. In $\lambda$ the left letter is given by its class for one step (Definition \ref{def:letter_classes}). No edge leaves $\varnothing$. An edge from an abstract configuration to itself, a \textbf{loop}, is allowed. The set of the pairs with which edges leave $\theta$ is called $\mathcal U(\theta)\subseteq\LamR\times\LamL$; it consists of the pairs that a group with abstract configuration $\theta$ can receive in one step.
 
-So can be said that first zero of the number stops carrying "wave". This fact is important because it allows us to split number in 2 parts: last does not change after addition and first changes significantly:
+Several edges can leave $\theta$ with the same pair, since the abstract configuration does not give all lengths: a $(t\geq 4)$ that loses one digit becomes $(t=3)$ or stays $(t\geq 4)$, and an A becomes a Solid whose class depends on the length of the A.
 
-$\underline{(...other\ digits...)0\overbrace{1...1}^{l\in\mathbb{N}}}+1=\underline{(...other\ digits...)1\overbrace{0...0}^{l\in\mathbb{N}}}$\\
+A \textbf{path} of length $s\geq 1$ is a sequence of edges $\theta_0\xrightarrow{\lambda_1}\theta_1\xrightarrow{\lambda_2}\cdots\xrightarrow{\lambda_s}\theta_s$, and its list is the list of a group $H=(\lambda_1,\dots,\lambda_s)$. A \textbf{cycle} is a path with $s\geq 1$ and $\theta_s=\theta_0$; a loop is a cycle with $s=1$.
 
-This is why we will call most left zero the \textbf{separation zero}.
+\noindent\textbf{Border groups and left border groups.} Their maps are built in the same way, with fewer letters. A border group always receives the sign $+$ of the right end of the number as its right letter, and after every step the zeros at the right end are removed. A left border group receives its left letter from the zeros left of the number (by Lemma \ref{rule:blocks} and the paragraph on these zeros it is $(A=2)$ if the most left Solid of the number is a $t$ or there is no Solid, and $(A=1)$ if it is a $q$).
 
-During addition in 3x+1 operation we only need to look on changes of part to the left of separation zero.\\
+\subsection{\texorpdfstring{The map of any $H$ of degree $n$}{The map of any H of degree n}}\label{sec:map_anyH}
 
-\eqref{eq:f} suggests that after 3x+1 operation number will always be even, because initial number must be odd:
+For two vertices $\theta$ and $\theta'$ let
+\[
+\mathcal H_n(\theta,\theta')=\{H:\ H\text{ is the list of a path from }\theta\text{ to }\theta'\text{ in }M_n\}.
+\]
+The \textbf{map of any $H$ of degree $n$} has the same vertices as $M_n$. It has an edge $\theta\Rightarrow\theta'$ if $\mathcal H_n(\theta,\theta')$ is not empty, and this edge carries the whole set $\mathcal H_n(\theta,\theta')$. So for two abstract configurations the map of any $H$ gives at once all lists of a group that lead from the one to the other, or says that there is none. The set $\mathcal H_n(\theta,\theta')$ is infinite if its paths can go through a cycle, but it is given completely by the finite graph $M_n$.
 
-$f(x_i)=3x_i+1 \Leftrightarrow \exists n\in \mathbb{N}_0 : x_i=2*n+1 \Rightarrow f(x_i)=(2x_i+1)*3+1=2*(3x_i+1) \Rightarrow 2 \mid f(x_i)$.
+A list has at least one pair: there is no empty list, and $\mathcal L_0$ is not defined. The lists of length $s\geq 1$ that are possible for a group with abstract configuration $\theta$ are
+\[
+\mathcal L_1(\theta)=\{(\lambda):\ \theta\xrightarrow{\lambda}\theta'\text{ is an edge of }M_n\},\qquad
+\mathcal L_s(\theta)=\{(\lambda,H'):\ \theta\xrightarrow{\lambda}\theta'\text{ is an edge of }M_n,\ H'\in\mathcal L_{s-1}(\theta')\}\quad(s\geq 2):
+\]
+the first pair is restricted by the abstract configuration of the group, the second pair by all abstract configurations into which the group can turn under the first pair, and so on. $\mathcal L_s(\theta)$ is the set of the lists of all paths of length $s$ that begin in $\theta$.
 
-Result of 3x+1 will be executed exactly $l$ times until one that is closest to the right side of binary number will not stand at last place and number will be odd.
+\subsection{The division into GX and GY}\label{sec:gxgy_def}
 
+Here a number is divided into two parts that are sets of \textbf{places} (Section \ref{sec:syr_binary}), not of elements: the cut lies between two places and may divide an element, and the rule of ownership is not used.
+
+\begin{definition}[Cut, periods and generations]\label{def:gxgy}
+Let $y$ be an odd term of a Collatz sequence at the moment $T_0=0$. A \textbf{cut} between two places of $y$ divides it into $\GY_0$, the places below the cut, and $\GX_0$, the places above it up to the left end; both are not empty. For $i\geq 0$ recursively:
+\begin{itemize}
+    \item $\tau_i$ is the number of steps after the moment $T_i$ until all places of $\GY_i$ are removed by the divisions; $T_{i+1}=T_i+\tau_i$, and \textbf{period} $i$ consists of the steps from $T_i$ to $T_{i+1}$;
+    \item $e_i\geq 0$ is the number of places of $\GX_i$ that the divisions of the last step of period $i$ remove in addition;
+    \item $\GY_{i+1}$ consists of the places of $\GX_i$ that are left, and $\GX_{i+1}$ of the places built at the left end during period $i$.
+\end{itemize}
+If $\GY_{i+1}$ is empty, that is $e_i=|\GX_i|$, a \textbf{collapse} happens in period $i$, and the pair $(\GX_{i+1},\GY_{i+1})$ is not defined; the remaining number can be cut again (\textbf{amendment} 6$'$).
+\end{definition}
+
+In this construction the \textbf{right letter} is the pair $\lamL=(d,c)$ that enters the lowest place of $\GX$ in a step: the digit $d$ that $2y$ shifts into it (the highest remaining digit of $\GY$) and the carry $c$ into it. The list $\HL_i=(\lamL_1,\dots,\lamL_{\tau_i})$ is the list of the right letters of period $i$.
+
+$\GX_{i+1}$ is called the \textbf{child} of $\GY_i$: it is built exactly during the time in which $\GY_i$ is removed. Following who is whose child gives two chains, the \textbf{lines}:
+\begin{itemize}
+    \item \textbf{line A:} $\GY_0\to\GX_1\to\GY_2\to\GX_3\to\dots$
+    \item \textbf{line B:} $\GX_0\to\GY_1\to\GX_2\to\GY_3\to\dots$
+\end{itemize}
+Every member of a line is a \textbf{generation}. A collapse is called the \textbf{death} of the line whose generation $\GX_i$ disappears. A number is of \textbf{kind 1} if a moment and a cut can be chosen so that no collapse ever happens, and of \textbf{kind 2} otherwise.
+
+\part{Statements}
+
+\section{One step in digits}\label{sec:step}
+
+\subsection{The addition of 1}\label{sec:plus_one}
+
+In $x+1$ the carry passes through all ones at the right end of $x$ and stops at the first zero:
+\[
+\underline{(\dots\text{other digits}\dots)0\overbrace{1\dots1}^{k}}+1=\underline{(\dots\text{other digits}\dots)1\overbrace{0\dots0}^{k}} .
+\]
+This first zero (the most right zero of the number) is called the \textbf{separation zero}. It is the border of the changes in $x+1$, but \textbf{not} in $3x+1$.
+
+\begin{remark}[The border of the influence of $+1$ in $3x+1$]\label{rem:plus_one}
+In $3x+1=2x+x+1$ three numbers are added, and the carry is decided by the digits of both $x$ and $2x$, not only by the first zero of $x$. Example: $x=9=\underline{1001}$ has its separation zero at place 1, but $3x=27=\underline{11011}$ and $3x+1=28=\underline{11100}$ differ also at place 2, left of it. The exact rule is the digit rule \eqref{eq:digit_rule} below: the $+1$ is the carry $c_0=1$ into place 0; a carry is passed on as long as two neighbouring digits of $x$ are different, and it is replaced by the digit of $x$ at the first two equal neighbouring digits ($x_{-1}=0$). For an odd $x$ these two digits are the two lowest places of the most right Solid. So $3x+1$ and $3x$ differ only on the places right of the most right Solid and on the two lowest places of this Solid (if the number has no Solid, the zeros left of the number play its role); on all other places they have the same digits. On these places we can ignore that we add 1, and the operation there is denoted by \textbf{3x(+1)}. In the language of signs, the $+1$ is the input $+$ that the right end of the number sends to the most right element, and it acts on the other elements only through their inputs. If the number has no Solid, no place of it is free of the influence of $+1$: $x=\underline{10101}=21$ gives $3x+1=64=\underline{1000000}$.
+\end{remark}
+
+After the 3x+1 operation the number is always even:
+\[
+x=2n+1\ (n\in\mathbb{N}_0)\ \Rightarrow\ 3x+1=3(2n+1)+1=6n+4=2(3n+2)\ \Rightarrow\ 2\mid 3x+1.
+\]
+The division by 2 is applied to the result of 3x+1 exactly $k=\nu_2(3x+1)\geq 1$ times, until the one closest to the right side stands at the last place and the number is odd:
 \begin{equation} \label{eq:powers of 2}
-\underline{(...other\ digits...)1\overbrace{0...0}^{l}}
+\underline{(...other\ digits...)1\overbrace{0...0}^{k}}
 \overset{f()}{\Rightarrow}
-\underline{(...other\ digits...)1\overbrace{0...0}^{l-1}}
+\underline{(...other\ digits...)1\overbrace{0...0}^{k-1}}
 \overset{f()}{\Rightarrow}
 ...
 \overset{f()}{\Rightarrow}
 \underline{(...other\ digits...)1}
 \end{equation}
 
+\subsection{The digit rule}
 
-Since right part of number does not change, we can ignore that we add 1 to this number despite the fact that it states so in \eqref{eq:f}. So we formulate this action over right part of the number as \textbf{3x(+1)}
+\begin{lemma}[Digit rule]\label{lem:digit_rule}
+Let $x$ be odd, let $x_i$ be its digit at place $i$ and $x_{-1}=0$. Let $r_i$ be the digit of $3x+1$ at place $i$, and $c_i$ the carry that comes into place $i$ when $2x+x+1$ is calculated digit by digit, with $c_0=1$ for the $+1$. Then
+\begin{equation}\label{eq:digit_rule}
+    r_i=x_i\oplus x_{i-1}\oplus c_i,\qquad
+    c_{i+1}=\begin{cases} x_i & \text{if } x_{i-1}=x_i,\\ c_i & \text{if } x_{i-1}\neq x_i,\end{cases}
+\end{equation}
+where $\oplus$ is addition modulo 2.
+\end{lemma}
+\noindent\textit{Proof.} At place $i$ the digits $x_{i-1}$ (from $2x$, which ends with 0), $x_i$ (from $x$) and $c_i$ are added. The digit of the sum is their sum modulo 2, and the carry is 1 if and only if at least two of the three are 1. If $x_{i-1}=x_i$, these two decide the carry, and it is their digit; otherwise exactly one of them is 1, and the carry is $c_i$. $\square$
 
-Operation 3x(+1) is easier case of the 3x+1 operation: operation 3x+1 includes both 3x+1 when +1 is important (in part of number left to separation zero) and 3x(+1) when +1 changes nothing (in part of number left to separation zero)
+So two equal neighbouring digits set the carry to their own digit, and two different neighbouring digits pass it on. Two equal neighbouring digits stand only inside a Solid: inside an Alternation and at the border between two elements the neighbouring digits are always different.
 
-$3x(+1)$, or just $3x$ is good because we will need to think only about one operation from two. Because of this we will operate with parts of binary number in the middle or in the right side in arbitrary place, but more on that in next paragraph.
+\subsection{The protocol between elements}\label{sec:protocol}
 
+\begin{lemma}[Protocol]\label{lem:protocol}
+In every step each element sends one sign to its left neighbour, and this sign is the input of the left neighbour:
+\begin{itemize}
+    \item a Solid always sends its own sign, whatever stands right of it: $t$ sends $+$ and $q$ sends $-$;
+    \item an Alternation passes on the sign that it receives;
+    \item the right end of the number sends $+$ to the most right element.
+\end{itemize}
+So the sign of an element is decided by the nearest Solid right of it: $+$ if it is a $t$, $-$ if it is a $q$, and $+$ if right of the element there is only an Alternation up to the right end of the number. This gives Table \ref{table:input}.
+\end{lemma}
+\noindent\textit{Proof.} By \eqref{eq:digit_rule}, the carry is set to $u$ at the two lowest places of a Solid with digit $u$ and stays $u$ up to its top, since all its neighbouring digits are equal; it passes unchanged through an Alternation and through every seam. The carry into place 0 is 1. $\square$
 
-Important to mention that in some cases right part of number that is not affected by +1 does not exist n some cases. One of them is when there is no separation zero or, to say more precise, it lays outside of the number:
-
-$
-\underline{...000\overbrace{1...1}^{l}}
-\overset{+1}{\Rightarrow}
-\underline{...0001\overbrace{0...0}^{l+1}}
-\overset{\eqref{eq:powers of 2}}{\Rightarrow}
-1
-$
-
-Later separation zero will be described more precise.
-
-\paragraph*{Multiplication by 3}
-
-In binary numbers multiplication with 2 is \textbf{shifting one position to the left} with addition of zero on the right.\footnote{Proof???} Example: $\underline{1010010}*2=\underline{10100100}$
-
-So the easiest way to multiply binary by 3 is multiply it by 2 and add to itself:
-
-$a=\overline{a_m a_{m-1} ... a_1}
-\\\Rightarrow 3a=2a+a=2*\overline{a_m a_{m-1} ... a_1}+\overline{a_m a_{m-1} ... a_1}=\overline{a_m a_{m-1} ... a_{1}0}+\overline{a_m a_{m-1} ... a_1}$
-
-To add $2a$ to $a$ we can remember Parts of binary number: l, t, A.
-
-\subparagraph{3x(+1) left to separation zero}
-
-Let's try to calculate 3x on part left to separation zero in the middle of the t-Part where 3x+1 can be replaced with just 3x:\\
-\\We get digits from Part 
-$a=
-    \underline{
-        (...other\ digits...)
-            \overbrace{
-                ...111
-                \overbrace{
-                    \underset{m+k}{1}...\underset{m}{1}
-                }^{k}
-                111...}^{t_i}
-        (...other\ digits...)
-    };$
-\\\\Now we need to move all digits one postiton to the right, we will have digits
-\\
-$    2a=
-        \underline{
-            (...other\ digits...)
-                \overbrace{
-                ...111
-                \overbrace{
-                    \underset{m+k+1}{1}...\underset{m+1}{1}
-                }^{k}
-                111... 
-                }
-            (...other\ digits...)
-        };$
-
-t-part:\begin{tabular}{l|c c c c c c|}
-    $place:$ & $...$& $m+3$& $m+2$& $m+1$ & $m$ & $...$\\
-    \hline
-    $2a:$ & $...$& $1$& $1$& $1$& $1$ & $1$\\
-    $a:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
-    $carry:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
-    \hline
-    $2a+a$ & $1$& $1$& $1$& $1$& $1$& $1$ \\
-\end{tabular}
-
-as consequence 
-$3a=2a+a=(...other\ digits...)111\overbrace{\underset{m+k}{1}...\underset{m}{1}}^{k}111(...other\ digits...)$, t-part does not change internally duting 3x operation and stays t. Changes near junctions will be calclulated later.
-
-Example:\\\\
-$a=\underline{100010\overbrace{1111111111}^t000001}; 2a=\underline{100010\overbrace{1111111111}^t0000010};3a=\underline{11010001\overbrace{111111}^{still\ t}101000011}$
-\\
-
-l-part:
-\begin{tabular}{l|c c c c c c|}
-    $place:$ & $...$& $m+2$& $m+1$& $m$ & $...$\\
-    \hline
-    $2a:$ & $...$& $0$& $0$& $0$& $...$\\
-    $a:$ & $...$& $0$& $0$& $0$&  $...$ \\
-    $carry:$ & $...$& $0$& $0$& $0$& $...$ \\
-    \hline
-    $2a+a$ & $...$& $0$&  $0$& $0$& $...$ \\
-\end{tabular}$\Rightarrow$ l-part stays l\\\\
-
-
-We will look on inside transformation of all Alternations at once since they all have same innner structure and are different only on borders. But can be noticed: they are dependant from initial carry they become from number part that is directly to the right of it:
-If initial $carry=0$:
-\\\\
-\begin{tabular}{l|c c c c c c c|}
-    $place:$ & $...$& $m+4$&$m+3$&$m+2$& $m+1$& $m$ & $...$\\
-    \hline
-    $2a:$ & $...$& $1$& $0$& $1$& $0$& $1$& $...$\\
-    $a:$ & $...$& $0$& $1$& $0$& $1$& $0$&  $...$ \\
-    $carry:$ & $...$& $0$&$0$&$0$&$0$&$0$& $...$ \\
-    \hline
-    $2a+a$ & $...$& $1$&$1$&$1$&$1$&$1$& $...$ \\
-\end{tabular}\\$\Rightarrow$ A-part become t-Part
-
-Due to something initial carry of Alternation may be not zero but one, in this case Alsternation is notated as $A^*$ to show that it also has initial carry.
-\\If initial $carry=1$, it is passed across whole Alternator from right to the left:
-\\\\$A^*$
-\begin{tabular}{l|c c c c c c c|}
-    $place:$ & $...$& $m+4$&$m+3$&$m+2$& $m+1$& $m$ & $...$\\
-    \hline
-    $2a:$ & $...$& $1$& $0$& $1$& $0$& $1$& $...$\\
-    $a:$ & $...$& $0$& $1$& $0$& $1$& $0$&  $...$ \\
-    $carry:$ & $...$& $1$&$1$&$1$&$1$&$1$& $...$ \\
-    \hline
-    $2a+a$ & $...$& $0$&$0$&$0$&$0$&$0$& $...$ \\
-\end{tabular}\\$\Rightarrow$ A-part become l-Part
-
-Alternations can get carry from right side if it stands right near t-Part or this carry is added via +1 in 3x+1
-
-
-So, algorithm of getting part left to separation zero information after 3x(+1) is:
-\begin{enumerate}
-    \item Take 5-6 digits from the Part
-    \item Calculate 2x of the Part by shifting one position to the left with pulling appropriate digit on the left
-    \item adding initial carry (if there is any)
-    \item calculate 2x+x+carry
-    \item check if result is periodic
-\end{enumerate}
-
-
-\noindent General table:
 \begin{table}[h!]
     \centering
-    \begin{tabular}{l|c}
-        was before 3x(+1) & becomes after 3x(+1)\\
+    \begin{tabular}{c|c|c}
+        element & right neighbour & input \\
         \hline
-        ...-l-...         & stays l \\
-        ...-t-...         & stays t \\
-        ...-A-l-...       & t-part  \\
-        ...-$A^*$-t-...   & l-part  \\
+        t & q                      & $-$ \\
+        t & $A^-$                  & $-$ \\
+        t & $A^+$                  & $+$ \\
+        t & right border           & $+$ \\
+        \hline
+        q & t                      & $+$ \\
+        q & $A^-$                  & $-$ \\
+        q & $A^+$                  & $+$ \\
+        \hline
+        A & q                      & $-$ \\
+        A & t                      & $+$ \\
+        A & right border           & $+$ \\
     \end{tabular}
-    \label{table:inner_Part_changes}
-
-    \caption{Inner changes of Parts}
+    \caption{Input of an element}
+    \label{table:input}
 \end{table}
 
+Example: in the Configuration $A\ t\ q\ t\ A\ q\ t$ the inputs are $A^+\ t^-\ q^+\ t^-\ A^-\ q^+\ t^+$.
 
+For groups this means:
+\begin{itemize}
+    \item The input of a group is decided by the nearest Solid right of it, that is by the most left element of its right neighbour or, if this element is an A, by the element right of this A.
+    \item The sign of the output of a group is the sign of its most left Solid: $+$ for $t$, $-$ for $q$. It does not depend on the input of the group, unless the group has no Solid, that is unless it consists of a single A.
+\end{itemize}
 
+\subsection{The rule of blocks}
 
-\subparagraph{3x+1 right to separation zero}
-
-Let's try to execute 3x+1 on part right to separation zero. Separation zero is literally most right zero in the number only one Part (so most right Part of the number) can participate in this.\\
-Since number must end with 1 to be odd l can not be most right Part of number and only Part types t and A are left. We can begin with number which ends with t-part. Here under digits place which they have in number is written:
-
-$a=(...other\ digits...)\overbrace{\underset{k}{1}...\underset{3}{1}\underset{2}{1}\underset{1}{1}}^{k\geq2}\Rightarrow 2a=(...other\ digits...)\overbrace{\underset{k+1}{1}...\underset{2}{1}}^{k}\underset{1}{0}$
-
-
-Initial carry is most right carry and is always equal to zero.
-Since we execute 3x\textbf{+1} and initial carry is always equal to zero we can write this +1 in carry.
-
-t: \begin{tabular}{l|c c c c c c|}
-    $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
-    \hline
-    $2a:$ & $...$& $1$& $1$& $1$& $1$ & $0$\\
-    $a:$ & $...$& $1$& $1$& $1$& $1$& $1$ \\
-    $carry+1:$ & $...$& $1$& $1$& $1$& $1$& $+1$ \\
-    \hline
-    $2a+a+1$ & $...$& $1$& $1$& $1$& $1$& $0$ \\
-\end{tabular}
-
-Calculating A: Since "initial carry" is always +1 when calclulating A changes from 3x+1 that is most right Part of the number we must consider it is $A^*$
-
-A*: \begin{tabular}{l|c c c c c c|}
-    $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
-    \hline
-    $2a:$ & $...$& $1$& $0$& $1$& $0$ & $1$\\
-    $a:$ & $...$& $0$& $1$& $0$& $1$& $0$ \\
-    $carry+1:$ & $...$& $1$& $1$& $1$& $1$& $+1$ \\
-    \hline
-    $2a+a+1$ & $...$& $0$& $0$& $0$& $0$& $0$ \\
-\end{tabular} $\Rightarrow$ ...-l
-
-
-So, algorithm of getting part right to separation zero information after 3x+1 is:
-\begin{enumerate}
-    \item Take 5-6 digits from the Part
-    \item Calculate 2x of the Part by shifting one position to the left with pulling appropriate digit on the left
-    \item adding initial carry (if there is any)
-    \item calculate 2x+x+carry
-    \item check if result is periodic
-\end{enumerate}
-
-\noindent General table:
 \begin{table}[h!]
     \centering
-    \begin{tabular}{l|c}
-        Was before 3x+1 & Becomes after 3x+1\\
+    \begin{tabular}{l|c|l}
+        element & input & block after 3x(+1) \\
         \hline
-        ...-(t$>$2)     & ...-(t-1)-(A=1) (looks as $\underline{...11110}$) \\
-        ...-l-(t=2)     & ...-l-(A=4) (???OR??? ...-l-(A+2)) (looks as $\underline{...00011}\rightarrow \underline{...001010}$) \\
-        ...-A-(t=2)     & ...-l-(A=2) (???OR??? ...-l-A) (looks as $\underline{...10101011}\rightarrow \underline{...0000010}$) \\
-        ...-$A^*$   & l-part                                          \\
+        $t$, length $L$ & $+$ & $\underbrace{1\dots1}_{L-1}0$ \\
+        $t$, length $L$ & $-$ & $\underbrace{1\dots1}_{L-2}01$ \\
+        $q$, length $L$ & $-$ & $\underbrace{0\dots0}_{L-1}1$ \\
+        $q$, length $L$ & $+$ & $\underbrace{0\dots0}_{L-2}10$ \\
+        $A$, length $a$ & $-$ & $\underbrace{1\dots1}_{a}$ \\
+        $A$, length $a$ & $+$ & $\underbrace{0\dots0}_{a}$ \\
     \end{tabular}
-    \label{table:right_Part_changes}
-    \caption{Changes of most right Part}
+    \caption{Blocks: what every element becomes in 3x+1}
+    \label{table:blocks}
 \end{table}
 
+\begin{lemma}[Rule of blocks]\label{rule:blocks}
+In 3x+1 every element is replaced by a block of digits of the same length on the same places. The block depends only on the kind, the length and the input of the element, and is given by Table \ref{table:blocks}.
+\end{lemma}
 
+\noindent\textit{Proof.} Let a Solid with digit $u$ take the places $b,\dots,p$ ($p-b+1=L\geq 2$), and let $c_b$ be its input. For $b+2\leq i\leq p$ the digits $x_{i-2}$, $x_{i-1}$, $x_i$ all lie in the Solid, so $c_i=u$ and $r_i=u\oplus u\oplus u=u$. At place $b+1$ the carry is still $c_b$, because $x_{b-1}\neq x_b$, so $r_{b+1}=u\oplus u\oplus c_b=c_b$. At place $b$ the digits $x_{b-1}$ and $x_b$ are different, so $r_b=1\oplus c_b$. In an Alternation all neighbouring digits are different, and so is the digit right of it, so the carry $c_b$ passes through it unchanged and $r_i=1\oplus c_b$ on all its places. $\square$
 
+\noindent\label{rule:left_zeros}\textbf{The zeros left of the number.} In the same way the zeros left of the number behave as a $q$ of infinite length: the two places directly left of the number get the digits $c$ and $1\oplus c$ (from left to right), where $c$ is the input of these zeros, that is the digit of the most left Solid of the number (1 if there is no Solid), and all places further left stay 0.
 
+\label{rule:reading}\textbf{Reading the blocks.} The Configuration after 3x(+1) is the reading of the blocks written one after another. The block of a Solid begins with $L-1$ or $L-2$ digits of the Solid, so a Solid loses 1 digit if its input is its own sign ($t^+$, $q^-$) and 2 digits if its input is the opposite sign ($t^-$, $q^+$), and an Alternation becomes $t$ (input $-$) or $q$ (input $+$).
 
+Example: the seam $q\ t$ calculated digit by digit; the vertical line is the border between the two elements.
 
-
-
-
-% \paragraph*{...on part right to separation zero:}
-% Reminder: only parts that have one on right side can be most right part of the number. They are t (already checked) and A.
-% \\Must not be forgotten that on part right to separation zero we can not forget +1. In this type of table Iwe write this +1 as initial carry (otherwise to the most right of the number there is no place to gather this carry)
-% \\ We will notice Alternations with initial carry as Alternation with asterik: $A^*$
-% \\
-% $A^*$: \begin{tabular}{l|c c c c c c|}
-%     $place:$ & $...$& $5$& $4$& $3$& $2$ & $1$\\
-%     \hline
-%     $2a:$ & $...$&    $0$&  $1$&  $0$&  $1$& $0$\\
-%     $a:$ & $...$&     $1$&  $0$&  $1$&  $0$& $1$ \\
-%     $carry:$ & $...$& $1$& $1$& $1$& $1$& $\textcolor{red}{+1}$ \\
-%     \hline
-%     $2a+a$ & $...$&   $0$&  $0$&  $0$&  $0$& $0$ \\
-% \end{tabular} \\$\Rightarrow$ $A^*$-Part become l-Part
-
-
-
-
-\paragraph*{Changes from 3x at seams when both Parts are left to separation zero:}
-
-Seams are areas directly between neighbour Parts. Some of them can also be influenced by +1, but they will be described later. Here we will focus on usual 3x(+1) seams.
-Seams can have any 
-
-Algorithm of getting seam information after 3x(+1) between part Y on the right and Z on the left is:\footnote{Appendix caclculations???}
-\begin{enumerate}
-    \item Take 3 last digits from Y, 3 first digits from part Z and stick them together
-    \item Calculate 2x of the Part by shifting one position to the right with andding zero on the right
-    \item adding initial carry (if there is any)
-    \item calculate 2x+x+carry
-    \item check if result is periodic
-\end{enumerate}
-
-In this table vertical line shows initial stand of Y and Z.
-
-l-t:
 \begin{tabular}{l|c c c c c c | c c c c c c}
-    part relative to x (not 2x) : & $...$& $l$& $l$&$l$&$l$&$l$&        $t$&$t$&$t$&$t$&$t$& $...$\\
+    part relative to x (not 2x) : & $...$& $q$& $q$&$q$&$q$&$q$&        $t$&$t$&$t$&$t$&$t$& $...$\\
     \hline
     multiplied by 2: &              $...$& $0$& $0$& $0$& $0$& $1$&      $1$& $1$& $1$& $1$& $1$& $...$\\
-    insitial state: &               $...$& $0$& $0$& $0$& $0$& $0$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
+    initial state: &               $...$& $0$& $0$& $0$& $0$& $0$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
     $carry:$ &                      $...$& $0$& $0$& $0$& $1$& $1$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
-    \hline              
+    \hline
     multiplied by 3 &               $...$& $0$& $0$& $0$& $1$& $0$&      $1$& $1$& $1$& $1$& $1$& $...$ \\
 \end{tabular}
 
-Can be noticed that in general nothing changed: still l on the left and t on the right. But l is 2 digits schorter and instead of those 2 digits there is now A between them: $\overbrace{...00000}^l\overbrace{11111...}^t\rightarrow \overbrace{...000}^{l-2}\overbrace{10}^{A_{(new)}}\overbrace{11111...}^t$ or in shorthand $l-t\rightarrow(l-2)-(A=2)-t$
+\noindent In formulas: for a $q$ of length $L\geq 4$,
+\[
+q_L\ t\ \longmapsto\ q_{L-2}\ A_2\ t ,
+\]
+where the length of the $t$ after the step is decided by its own input (Table \ref{table:blocks}). The $q$ stays a $q$ and loses its 2 lowest digits, and on their places a new Alternation $\underline{10}$ appears.
 
+\subsection{Changes of the configuration in one step}\label{sec:changes}
 
-Table of seam changes:\footnote{Appendix caclculations???}
+All tables of this subsection follow from Table \ref{table:blocks} by reading the blocks; none of them is a separate rule.
+
+\subsubsection{Elements in one step}\label{sec:elements_one_step}
+
+\begin{corollary}[Elements in one step]\label{cor:elements_one_step}
+In a non-border group:
+\begin{itemize}
+    \item A Solid loses digits only at its right end and never becomes longer: it loses 2 digits if its sign is opposite to its own sign ($t^-$, $q^+$) and 1 digit if the two signs are the same ($t^+$, $q^-$). If fewer than 2 of its digits are left, they become part of an Alternation.
+    \item Every Alternation becomes the Solid of the opposite sign: $A^-$ becomes $t$, $A^+$ becomes $q$. So no Alternation survives a step.
+    \item New elements appear only on seams: $(A=2)$ from $t\ q$ and $q\ t$, $(A=1)$ from $t\ A^-$ and $q\ A^+$. A longer Alternation can appear only where a Solid of length 2 or 3 is used up, and at the left border.
+\end{itemize}
+When an element and its neighbours are long, its length after one step is given by Table \ref{table:long_lengths}.
+\end{corollary}
+
 \begin{table}[h!]
     \centering
-    \begin{tabular}{l|c}
-        Seam before 3x(+1) & Seam after 3x(+1)              \\
+    \begin{tabular}{c|c}
+        element & after one step \\
         \hline
-        ...-t-l-...       &...-(t-2)-(A=2)-l-...                      \\
-           ...-(t=3)-l-...       &(...-(A+1)-l-...   ????OR?????)  ...-(A=3)-l-... \\
-        ...-t-A-...       &...-t-t-... $\rightarrow$ t      \\
-        ...-t-$A^*$-...   &...-(t-1)-(l+1)-...              \\
-        ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
-            ...-(l=3)-t-...       &...-A-t-...        (????OR????? ...-(A=3)-t-...) \\
-        ...-l-A-...       &...-(l-1)-(t+1)-...              \\
-        ...-l-$A^*$-...   &...-(l-2)-(A=1)-(l+1)-...        \\
-        ...-A-l-...       &...-t-l-...                      \\
-        ...-$A^*$-t-...   &...-l-t-...                      \\
+        $_at^+$ & ($_at-1$) \\
+        $_at^-$ & ($_at-2$) \\
+        $_aq^-$ & ($_aq-1$) \\
+        $_aq^+$ & ($_aq-2$) \\
+        $_aA^-$ & t with length ($_aA+1$) \\
+        $_aA^+$ & q with length ($_aA+1$) \\
     \end{tabular}
-    \caption{Changes of Parts on their seams}
+    \caption{Change of lengths of long elements in one step}
+    \label{table:long_lengths}
+\end{table}
+
+\noindent Example: the non-border group $_at\ _bq\ _ct$ with lengths 6, 6, 6, input $-$ and left neighbour $q$ becomes $(A=2)\ (_at-2)\ (A=2)\ (_bq-2)\ (A=2)\ (_ct-2)$. The first $(A=2)$ appeared on the seam with the left neighbour and belongs to the group; the $(A=2)$ that appears right of $(_ct-2)$ belongs to the right neighbour.
+
+Lengths and kinds of elements:
+\begin{itemize}
+    \item The kinds of the elements after one step are defined by the kinds of the elements before the step and, for every Solid, by whether it has 2, 3 or at least 4 digits, that is by the classes of Definition \ref{def:classes}. The lengths of Alternations and the exact lengths of Solids with at least 4 digits influence only the lengths after the step.
+    \item The length of an Alternation is odd if its two end digits are equal and even otherwise; an end digit is 0 next to $t$ and 1 next to $q$ or next to a border of the number. So when a group is divided by the length of an A, the length goes in steps of 2.
+    \item If $t$ and $q$ are exchanged everywhere and every sign is replaced by the opposite one, all rules for non-border groups stay true.
+\end{itemize}
+
+\subsubsection{Reading two pieces together}
+
+When the blocks of two neighbouring pieces are written one after another, the elements at their seam can be joined. Table \ref{table:gluing} gives all cases; it follows directly from the definition of the reading.
+
+\begin{table}[h!]
+    \centering
+    \small\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l|l|l|l}
+        end of $G_1$ & start of $G_2$ & read together & $\lambda\in\Lambda$ \\
+        \hline
+        A & A, other digit & one A, lengths added & $(A,(\pm,\cdot))$ \\
+        Solid & any, other digit & unchanged & \begin{tabular}[t]{@{}l@{}}$(t,(-,\cdot))$\\$(q,(+,\cdot))$\end{tabular} \\
+        A, other digit & Solid & unchanged & $(A,(\pm,\cdot))$ \\
+        Solid & Solid of the same kind & one Solid, lengths added & \begin{tabular}[t]{@{}l@{}}$(t,(-,\smile))$\\$(q,(+,\smile))$\end{tabular} \\
+        $(S=2)$ & A, same digit & $(S=3)$ (A$-1$) & \begin{tabular}[t]{@{}l@{}}$((t=2),(-,\smile))$\\$((q=2),(+,\smile))$\end{tabular} \\
+        $(S\geq 3)$ & A, same digit & $(S\geq 4)$ (A$-1$) & \begin{tabular}[t]{@{}l@{}}$((t\geq 3),(-,\smile))$\\$((q\geq 3),(+,\smile))$\end{tabular} \\
+        \begin{tabular}[t]{@{}l@{}}$(A=1)$\\same digit\end{tabular} & Solid & (Solid$+1$) & $((A=1),(\pm,\smile))$ \\
+        \begin{tabular}[t]{@{}l@{}}$(A\geq 2)$\\same digit\end{tabular} & Solid & (A$-1$) (Solid$+1$) & $((A\geq 2),(\pm,\smile))$ \\
+        $(A=1)$ & A, same digit & (S=2) (A$-1$) & $((A=1),(\pm,\smile))$ \\
+        $(A\geq 2)$ & A, same digit & (A$-1$) (S=2) (A$-1$) & $((A\geq 2),(\pm,\smile))$ \\
+    \end{tabular}
+    \caption{Reading the end of $G_1$ and the beginning of $G_2$ together. ``Same digit'' and ``other digit'' say whether the two digits next to the seam are equal or different. An Alternation of length 0 disappears; the new Solid (S=2) is $t$ if the two digits are ones and $q$ if they are zeroes. The last column gives the pairs $\lambda=(\lamR,(\varepsilon,\kappa))$ that pass through the seam in the case of the row (Definition \ref{def:letters}): the end of $G_1$ is the left letter $\lamR$, ``same digit'' is $\kappa=\smile$ and ``other digit'' is $\kappa=\cdot$, and the sign is the one that $\Lambda_\pm$ allows for $\lamR$ ($-$ for a $t$, $+$ for a $q$, both for an A; Section \ref{sec:two_groups_props}). $t$, $q$ and $A$ without a length stand for any length. In the last six rows the class of $\lamR$ decides the result: a Solid $(S=2)$ becomes $(S=3)$ and a longer one becomes $(S\geq 4)$, and an $(A=1)$ disappears, while an $(A\geq 2)$ stays. So these rows are given for the classes of Definition \ref{def:letter_classes}.}
+    \label{table:gluing}
+\end{table}
+
+\noindent Examples (lengths are written after the letters, as in exact configurations): a lone 1 at the end of $G_1$ and a $t$ at the beginning of $G_2$ are one longer $t$: A5 + t2 = A4 t3. Two lone ones are a $t$ of length 2: A3 + A3 = A2 t2 A2. Two Solids of the same kind are one Solid: t2 q2 + q2 t2 = t2 q4 t2.
+
+\subsubsection{Seams}
+
+Writing the blocks of two neighbouring elements one after another gives Table \ref{table:seam_changes}. Next to a $t$ stands a $q$ or an A, next to a $q$ a $t$ or an A, and next to an A a Solid; the input of the left element is fixed by the right element (Lemma \ref{lem:protocol}), except when the right element is an A, which can have either sign. So there are exactly eight seams, and the table contains all of them.
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{l|c|c}
+        Seam before 3x(+1) & Seam after 3x(+1)              & left element stays a Solid if \\
+        \hline
+        ... t q ...       &... (t-2) (A=2) q ...                      & $t\geq 4$ \\
+        ... t $A^-$ ...       &... (t-2) (A=1) (t+1) ...      & $t\geq 4$ \\
+        ... t $A^+$ ...   &... (t-1) (q+1) ...              & $t\geq 3$ \\
+        ... q t ...       &... (q-2) (A=2) t ...            & $q\geq 4$ \\
+        ... q $A^-$ ...       &... (q-1) (t+1) ...              & $q\geq 3$ \\
+        ... q $A^+$ ...   &... (q-2) (A=1) (q+1) ...        & $q\geq 4$ \\
+        ... $A^-$ q ...       &... t q ...                      & always \\
+        ... $A^+$ t ...   &... q t ...                      & always \\
+    \end{tabular}
+    \caption{Changes of elements on their seams (simplified table)}
     \label{table:seam_changes}
 \end{table}
 
-
-3 seams from Table \ref{table:seam_changes} of type $l-*$ are especially interesting because they simulate the open zero environement left to the number and can be used to perdict number changes at its left side. So they can be adapted to changes of most left Part of number.
-
-Since now it becomes very hard to define which parts converts to which and whoch parts are being spawned, so we will update our notation: ???TODO???
-
+Every row holds for every length of the elements, since the blocks do. The length decides only how the digits are divided into elements: the Solid left of the seam is still a Solid if its block begins with at least 2 digits of its own kind (last column). If it begins with fewer, these digits (one or none) are read together with the neighbouring blocks by Table \ref{table:gluing}; for long neighbours the result is Table \ref{table:seam_changes_full}. In one step only $(S=2)$, $(S=3)$, $(S\geq 4)$ matter for $t^-$ and $q^+$, and only $(S=2)$, $(S\geq 3)$ for $t^+$ and $q^-$.
 
 \begin{table}[h!]
     \centering
-    \begin{tabular}{l|c}
-        Left border before 3x+1 & Left border after 3x+1      \\
-        $_at$-...       &(A=2)-$_at$-...                      \\
-        $_aA$-$_bl$-...     &($_at$+1)-$_bl$-...              \\
-        $_aA^*$-$_bt$-... &(A=1)-($_al$+1)-$_bt$-...          \\
+    \begin{tabular}{l|l}
+        Seams before 3x(+1) & Seams after 3x(+1) \\
+        \hline
+        \dots\ $(_aq\geq 4)$\ $(_bt^{-}=2)$\ $_cq$\ \dots & \dots\ $(_aq-2)$\ $(A=1)$\ $(q=2)$\ $(A=1)$\ $_cq$\ \dots \\
+        \dots\ $(_aq\geq 4)$\ $(_bt^{-}=2)$\ $_cA^{-}$\ \dots & \dots\ $(_aq-2)$\ $(A=1)$\ $(q=2)$\ $(_ct+1)$\ \dots \\
+        \dots\ $_aA^{+}$\ $(_bt^{-}=2)$\ $_cq$\ \dots & \dots\ $(_aq+2)$\ $(A=1)$\ $_cq$\ \dots \\
+        \dots\ $_aA^{+}$\ $(_bt^{-}=2)$\ $_cA^{-}$\ \dots & \dots\ $(_aq+2)$\ $(_ct+1)$\ \dots \\
+        \dots\ $(_aq\geq 4)$\ $(_bt^{-}=3)$\ $_cq$\ \dots & \dots\ $(_aq-2)$\ $(A=5)$\ $_cq$\ \dots \\
+        \dots\ $(_aq\geq 4)$\ $(_bt^{-}=3)$\ $_cA^{-}$\ \dots & \dots\ $(_aq-2)$\ $(A=4)$\ $(_ct+1)$\ \dots \\
+        \dots\ $_aA^{+}$\ $(_bt^{-}=3)$\ $_cq$\ \dots & \dots\ $(_aq+1)$\ $(A=3)$\ $_cq$\ \dots \\
+        \dots\ $_aA^{+}$\ $(_bt^{-}=3)$\ $_cA^{-}$\ \dots & \dots\ $(_aq+1)$\ $(A=2)$\ $(_ct+1)$\ \dots \\
+        \dots\ $(_aq\geq 4)$\ $(_bt^{+}=2)$\ $_cA^{+}$\ \dots & \dots\ $(_aq-2)$\ $(A=3)$\ $(_cq+1)$\ \dots \\
+        \dots\ $_aA^{+}$\ $(_bt^{+}=2)$\ $_cA^{+}$\ \dots & \dots\ $(_aq+1)$\ $(A=1)$\ $(_cq+1)$\ \dots \\
+        \hline
+        \dots\ $(_at\geq 4)$\ $(_bq^{+}=2)$\ $_ct$\ \dots & \dots\ $(_at-2)$\ $(A=1)$\ $(t=2)$\ $(A=1)$\ $_ct$\ \dots \\
+        \dots\ $(_at\geq 4)$\ $(_bq^{+}=2)$\ $_cA^{+}$\ \dots & \dots\ $(_at-2)$\ $(A=1)$\ $(t=2)$\ $(_cq+1)$\ \dots \\
+        \dots\ $_aA^{-}$\ $(_bq^{+}=2)$\ $_ct$\ \dots & \dots\ $(_at+2)$\ $(A=1)$\ $_ct$\ \dots \\
+        \dots\ $_aA^{-}$\ $(_bq^{+}=2)$\ $_cA^{+}$\ \dots & \dots\ $(_at+2)$\ $(_cq+1)$\ \dots \\
+        \dots\ $(_at\geq 4)$\ $(_bq^{+}=3)$\ $_ct$\ \dots & \dots\ $(_at-2)$\ $(A=5)$\ $_ct$\ \dots \\
+        \dots\ $(_at\geq 4)$\ $(_bq^{+}=3)$\ $_cA^{+}$\ \dots & \dots\ $(_at-2)$\ $(A=4)$\ $(_cq+1)$\ \dots \\
+        \dots\ $_aA^{-}$\ $(_bq^{+}=3)$\ $_ct$\ \dots & \dots\ $(_at+1)$\ $(A=3)$\ $_ct$\ \dots \\
+        \dots\ $_aA^{-}$\ $(_bq^{+}=3)$\ $_cA^{+}$\ \dots & \dots\ $(_at+1)$\ $(A=2)$\ $(_cq+1)$\ \dots \\
+        \dots\ $(_at\geq 4)$\ $(_bq^{-}=2)$\ $_cA^{-}$\ \dots & \dots\ $(_at-2)$\ $(A=3)$\ $(_ct+1)$\ \dots \\
+        \dots\ $_aA^{-}$\ $(_bq^{-}=2)$\ $_cA^{-}$\ \dots & \dots\ $(_at+1)$\ $(A=1)$\ $(_ct+1)$\ \dots \\
     \end{tabular}
-    \label{table:left_Part_changes}
-    \caption{Changes of most left Parts}
+    \caption{Changes of elements on the seams of a Solid $_b$ that does not stay a Solid (full table). Its neighbours $_a$ and $_c$ stay Solids or are Alternations; if several such Solids stand next to each other, their pieces are read together in the same way.}
+    \label{table:seam_changes_full}
 \end{table}
 
+\subsubsection{The left border}
 
-    
-t-A(*)-t $\rightarrow$ t-l-t ????
-
-t-1 l-1 will not become A????
-
-
-% 1111111100000000000111111010101010000001010101011111110101010101 -> 101111110100000000010111101111111110000100000000011111100000000000
-
-
-% Example: ??????TODO????????
-% Given number is $70093999087743$, which number will it be after $f(x)$?
-
-% Converting to binary and defining its Configuration:\\
-% $70093999087743=\\
-% \underline{\overbrace{11111111}^t\overbrace{00000000000}^l\overbrace{111111}^t\overbrace{01010101}^A\overbrace{000000}^l\overbrace{10101010}^A\overbrace{1111111}^t}$\\
-% Its Configuration is: t-l-t-A-l-t
-% \\, so in accordance to tables Table \ref{table:seam changes} and Table \ref{table:inner_Part_changes} following changes will happen:
-
-% % Seam before 3x(+1) & Seam after 3x(+1)              \\
-% %         \hline
-% %         ...-t-l-...       &...-(t-2)=(A=2)-l-...                      \\
-% %         ...-t-A-...       &...-t-t-... $\rightarrow$ t      \\
-% %         ...-t-$A^*$-...   &...-(t-1)-(l+1)-...              \\
-% %         ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
-% %         ...-l-A-...       &...-(l-1)-(t+1)-...              \\
-% %         ...-l-$A^*$-...   &...-(l-2)-(A=1)-(l+1)-...        \\
-% %         ...-A-l-...       &...-t-l-...                      \\
-% %         ...-$A^*$-t-...   &...-l-t-...                      \\
-
-
-
-% \begin{tabular}{l|c}
-%     x & 3x(+1)                                        \\
-%     \hline
-%     \textbf{t}-...       &(A=2)-t-...                      \\
-%     ...-t-l-...       &...-(t-2)=(A=2)-l-...      \\
-%     ...-l-...   &...-l-...              \\
-%     ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
-%     ...-t-...       &...-t-...              \\
-%     ...-t-A-...   &...-t-t-... $\rightarrow$ t        \\
-%     ...-A-...       &...-t-...                      \\
-%     ...-A-l-...   &...-t-l-...                      \\
-%     ...-l-...   &...-l-...              \\
-%     ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
-% \end{tabular}
-
-% And acoording to Table \ref{table:left_Part_changes} and Table \ref{table:right_Part_changes}:
-% \begin{tabular}{l|c}
-%     x & 3x+1                                        \\
-%     \hline
-%     t-...       &...(A=2)-t-...      \\
-%     ...-t       &...-(t-1)-(A=1)...            \\
-% \end{tabular}
-
-% Taking into account all 4 types of changes:
-% \begin{tabular}{l|c}
-%     x & 3x(+1)                                        \\
-%     \hline
-%     \textbf{t}-...       &(A=2)-t-...                      \\
-%     ...-t-l-...       &...-(t-2)-(A=2)-l-...   \\
-%     ...-l-...   &...-l-...              \\
-%     ...-l-t-...       &...-(l-2)-(A=2)-t-...          \\
-%     ...-t-...       &...-t-...              \\
-%     ...-t-A-...   &...-t-t-... $\rightarrow$ t        \\
-%     ...-A-...       &...-t-...                      \\
-%     ...-A-l-...   &...-t-l-...                      \\
-%     ...-l-...   &...-l-...              \\
-%     ...-l-t-...       &...-(l-2)-(A=2)-t-...            \\
-% \end{tabular}
-
-% so it will become: (A=2)-t-(A=2)-l-(A=2)-t-t-l-
-
-
-
-
-Now we have 3 tables that shows us all 3 types of changes number may have: to the left of division zero, to the right of division zero inside parts and to the right of division zero on the seams, except we did not include when zeroes in the right on the number dissaear due to division by 2.
-
-Now we are able to handle not number itself, but only its Configuration since behaviour of the number is mostly independent from lengths of the elements. In rare cases it is possible that after 3x(+1) length of some Part will reach zero and it will make problems but we tend to speak about big numbers with a lot of digits. Nevertheless thid cases can be analysed separately.
-
-
-\subsection*{Development of number with use of its Configuration}
-
-\subparagraph{Consequences of 3x+1 changes in most left and most right Parts}
-
-Table of changes in most left and most right parts:\footnote{Appendix caclculations???}\\
-\begin{tabular}{l|c}
-    Border before 3x+1 & Border after 3x+1        \\
-    \hline
-    ...-($_at\geq$3)       &...-($_at-1$)-(A=1)                  \\
-    ...-$_al$-(t=2)       &...-($_al-2$)-(A=4)                  \\
-    ...-$_aA^*$-(t=2)       &...-($_al$)-(A=2)                  \\
-    ...-Z-$_al$-$_bA^*$   &...-Z-($_al-2$)-(A=1)-($_bl$+1)        \\
-    ...-Z-$_at$-$_bA^*$   &...-Z-($_at$-1)-($_al$+1)          \\
-    \hline
-    $_at$-...       &(A=2)-$_at$-...                      \\
-    $_aA$-$_bl$-...     &($_at$+1)-$_bl$-...                        \\
-    $_aA^*$-$_bt$-... &(A=1)-($_al$+1)-$_bt$-...                  \\
-\end{tabular}
-
-After 3x+1 operation x/2 will always happen, so it can also be included. It influences only most right Part ($Z$ is arbitrary neighbour part left to most right Part):\\
-
-\begin{tabular}{c|c c}
-    
-    Right border before 3x+1 & 
-    After 3x+1& After 3x+1 and x/2 (until it \underline{can} be odd)\\
-    \hline
-    ...-($_at\geq$3)       &...-($_at-1$)-(A=1)             &...-($_at$-1)     \\
-    ...-Z-$_al$-(t=2)       &...-($_al-2$)-(A=4)            & ...-Z    \\
-    ...-$_aA^*$-(t=2)       &...-($_al$)-(A=2)              &...-$_al$-(A=1)    \\
-    ...-Z-$_al$-$_bA^*$   &...-Z-($_al-2$)-(A=1)-($_bl$+1)  & -Z-$_al$-(A=1)      \\
-    ...-Z-$_at$-$_bA^*$   &...-Z-($_at$-1)-($_al$+1)        & -Z-($_at-1$)            \\
-\end{tabular}
-
-\noindent Most left Part is not affected by +1.
-\noindent Now let's look on changes in line length which occur due to those operations on borders:\\
-
-
-\begin{tabular}{c|c c}
-    
-    Border before 3x+1 & After 3x+1 and x/2& Change in length of whole number \\
-    ...-(t$\geq$3)        &  ...-(t-1)     & $|x|-1$           \\
-    ...-Z-l-(t=2)       &....-Z      &$|x|-(l+2)$                \\
-    ...-$A^*$-(t=2)       &...-l-(A=1) &$|x|-1$                 \\
-    ...-Z-$_al$-$A^*$   & -Z-$_al$-(A=1)       &$|x|-(A^*-1)$        \\
-    ...-Z-$_at$-$A^*$   & -Z-($_at$-1)         &$|x|-(A^*+1)$        \\
-    \hline
-    $_at$-...       &(A=2)-$_at$-...      & $|x|+2$           \\
-    $_aA^*$-$_bl$-...     &($_at$+1)-$_bl$-...        & $|x|+1$           \\
-    $_aA$-$_bt$-... &(A=1)-($_al$+1)-$_bt$-...  & $|x|+2$           \\
-\end{tabular}
-
-
-Since number is unable to "grow" to the right it can only be longer through left side, which raises special interest since we want to proof that it does not grow but that it shrinks (\eqref{eq:real problem}) and given in table above $|x|$+2 $|x|$+1 $|x|$+2 are only growths that number can have. This is the only way we will interact to the space to the left of the number.
-Nice is that after 3x+1 number can maximally grow by $|x|$+2, taking into account also next x/2 it is $|x|$+1 in 2 steps.
-
-Most noticable part of this table is $|x|$-($A^*$), which says that when numbers right side is ...-(A=3) it will surely shrnk if its left side is A-l-..., and if ...-(A$\geq4$) it will shrink with any left side.
-
-
-
-It is possible to observe pattern $_at$-Z-$\rightarrow$($_bA$=2)-$_at$-Z-$\rightarrow$($_cA$=1)-($_bl$+1=3)-$_at$-Z-$\rightarrow$(1101011111...)($_ct$+1=2)-$_bA$-$_at$-Z-... = (t=2)-Y-..., when Y-...:=(A=2)-$_at$-Z-... which means that is left side is separated by separation zero before normal lengh addition pattern is +2,+1,+2,+2,+1,+2,+2,... or generally +5 between any pair of 3x+1 operations that have two 3x+1 operations between them. Taking into account unavoidable -1 after each 3x+1 we conclude that any pair of 3x+1 operations that have two 3x+1 operations inbetween must have -3 due to -A configurations to satisfy \eqref{eq:real problem}. It can be achieved in such ways:
-\begin{itemize}
-    \item have at least once number with configuration -(A=3) inbetween
-    \item have at least twice numbers with configuration -(A=2) inbetween
-\end{itemize}
-Most unlucky development happends when if we register right after 3x+1 right after 3 next 3x+1 we have $|x|+2$ , it happens when after each 3x+1 we have single x/2, so each time number ended with -t.
-
-Now let's look on development of most right Part when it :
-
-
-
-It already can be seen that in worst-case scenario
+The zeros left of the number behave as a $q$ of infinite length (\hyperref[rule:left_zeros]{the paragraph on the zeros left of the number}). So the left border is changed by the rows of Tables \ref{table:seam_changes} and \ref{table:seam_changes_full} with a left $q$, in which this infinite $q$ stays the same ($q-1=q-2=q$). This gives Table \ref{table:left_Part_changes}. As in Table \ref{table:seam_changes_full}, the length of the neighbouring block matters: a Solid next to the left border that does not stay a Solid is read together with the new element, and a $(q^+=2)$ or $(t^-=2)$ right of the most left Alternation makes the element made from this Alternation one digit longer. The rows with a Solid $_b$ that does not stay a Solid assume that its right neighbour $_c$ stays a Solid or is an Alternation; otherwise the pieces are read together in the same way.
 
 \begin{table}[h!]
-    \flushleft
-\tiny \begin{tabular}{c|c c c}
-    Number shown&\multicolumn{2}{c}{Right side of the number}\\
-    $x$                                   & -Z-l-A*-(t=2)                          & -Z-t-A*-(t=2)                                 &-Z-l-(t=2) \\\\
-    $f(x)$                                & -Z-l-l-(A=2)                           & -Z-t-l-(A=2)                                              \\
-    $f(x)/2^{(m_1)}$                        & -Z-l-l-(A=1)                           & -Z-t-l-(A=1)                                              \\\\
-    $f(f(x)/2^{(m_1)})$                     & -Z-l-(l-1)-(l=1) $\rightarrow$ -Z-(l+1)& -Z-t-(l-1)-(l=1) $\rightarrow$ -Z-(l+1)                   \\
-    $f(f(x)/2^{(m_1)})/2^{(m_2)}$             & -Z-l                                   & -Z-t                                                      \\\\
-    $f(f(f(x)/2^{(m_1)})/2^{(m_2)})$          &  \\
-    $f(f(f(x)/2^{(m_1)})/2^{(m_2)})/2^{(m_3)}$  &  \\
-    \hline
-    Change of length from $f(x)$ to last step:
-\end{tabular}
+    \centering
+    \small
+    \begin{tabular}{l|l|l}
+        Left border before 3x+1 & Left border after 3x+1 & condition \\
+        \hline
+        $_at$ \dots & (A=2) $_at$ \dots & $(_at^+\geq 3)$ or $(_at^-\geq 4)$ \\
+        $(_at^+=2)$ $_bA^+$ \dots & (A=3) ($_bq+1$) \dots & \\
+        $(_at^-=2)$ $_cq$ \dots & (A=1) (q=2) (A=1) $_cq$ \dots & \\
+        $(_at^-=2)$ $_cA^-$ \dots & (A=1) (q=2) ($_ct+1$) \dots & \\
+        $(_at^-=3)$ $_cq$ \dots & (A=5) $_cq$ \dots & \\
+        $(_at^-=3)$ $_cA^-$ \dots & (A=4) ($_ct+1$) \dots & \\
+        \hline
+        $_aA^-$ $_bq$ \dots & ($_at+1$) $_bq$ \dots & $_bq\neq(q^+=2)$ \\
+        $_aA^-$ $(_bq^+=2)$ \dots & ($_at+2$) \dots & \\
+        $_aA^+$ $_bt$ \dots & (A=1) ($_aq+1$) $_bt$ \dots & $_bt\neq(t^-=2)$ \\
+        $_aA^+$ $(_bt^-=2)$ \dots & (A=1) ($_aq+2$) \dots & \\
+        $_aA^+$ (the whole number) & (A=1) ($_aq+1$) & \\
+    \end{tabular}
+    \caption{Changes of the most left elements (left border). In the rows with $(_bq^+=2)$ and $(_bt^-=2)$ the first digit of its block joins the element made from $_aA$. Examples: $x=9=\underline{1001}$ is $A^-\ (q^+=2)\ A^+$ and gives $3x+1=28=\underline{11100}$, that is $t3\ q2$ and not $t2\dots$; $x=89=\underline{1011001}$ is $A^+\ (t^-=2)\ q^+\ A^+$ and gives $268=\underline{100001100}$, that is $A1\ q4\ t2\ q2$ and not $A1\ q3\dots$. The rows were checked on all odd numbers below $2^{17}$ (Appendix \ref{sec:appendix}).}
+    \label{table:left_Part_changes}
 \end{table}
 
+\subsubsection{The right border}
+
+The most right element of an odd number is a $t$ or an A ending with 1, and it receives the sign $+$ with the digit $d=0$ (Lemma \ref{lem:protocol}). Its block is read together with its left neighbours, and then the $\nu_2(3x+1)$ zeros at the right end are removed. This gives Table \ref{table:right_border}; $Z$ is an arbitrary element left of the shown ones.
+
+\begin{table}[h!]
+    \centering
+    \footnotesize\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{l|l|l|c}
+        before & after 3x+1 & after $\mathrm{Syr}$ & $\nu_2(3x+1)$ \\
+        \hline
+        \dots\ $(_at\geq 3)$ & \dots\ $(_at-1)$ (A=1) & \dots\ $(_at-1)$ & 1 \\
+        \dots\ Z $(_aq\geq 4)$ (t=2) & \dots\ Z $(_aq-2)$ (A=4) & \dots\ Z $(_aq-2)$ (A=3) & 1 \\
+        \dots\ $_aA^+$ (t=2) & \dots\ $(_aq+1)$ (A=2) & \dots\ $(_aq+1)$ (A=1) & 1 \\
+        \dots\ Z $_aq$ $_bA^+$ & \dots\ Z $(_aq-2)$ (A=1) $(_bq+1)$ & \dots\ Z $(_aq-2)$ (A=1) & $_bA+1$ \\
+        \dots\ Z $_at$ $_bA^+$ & \dots\ Z $(_at-1)$ $(_bq+1)$ & \dots\ Z $(_at-1)$ & $_bA+1$ \\
+    \end{tabular}
+    \caption{Changes of the most right elements (right border) under 3x+1 and under the whole step $\mathrm{Syr}$. In every row with $(q-2)$ the $q$ must have at least 4 digits and in every row with $(t-1)$ the $t$ at least 3; otherwise the remaining digits are read with the neighbouring blocks by Table \ref{table:gluing}. If $q$ has only 2 or 3 digits in the row \dots\ Z q (t=2), the remaining $q-2$ zeroes do not form a Solid, and the new Alternation merges with the end of Z.}
+    \label{table:right_border}
+\end{table}
+
+\begin{remark}[What decides the next Configuration]\label{rem:config_not_enough}
+The Configuration $C(x)$ alone does not decide the Configuration after a step. For example, a $t$ with the input $-$ stays a Solid if it has at least 4 digits, and is read together with its neighbours if it has 2 or 3 digits (Table \ref{table:seam_changes_full}); so $(t=2)$, $(t=3)$ and $(t\geq 4)$ lead to different results. Such cases are not rare: every number that was tested (64 to 4096 digits) has Solids that are used up in one step. What decides the next Configuration, together with the letters, is the abstract configuration $\widehat C$; the exact configuration $\widetilde C$ decides the number itself (Lemma \ref{lem:unique}).
+\end{remark}
+
+\section{Properties of groups}\label{sec:group_props}
+
+How the properties in this section were checked with numbers is described in Appendix \ref{sec:appendix}.
+
+\subsection{Direction of influence}\label{sec:influence}
+
+Information passes through the seam between two neighbouring groups in both directions, but in two different ways:
+\begin{itemize}
+    \item From right to left only the right letter $\lamL$ passes, one per step: a sign and the gluing $\kappa$. A group influences its left neighbour only through its output; the sign changes only the most right element of the group (see the last item), and $\kappa$ decides only whether this element stays in the group.
+    \item From left to right the left letter $\lamR$ passes, that is the reading of the seam. The left group does not change the inner elements of the right group, but it decides how the seam is read: which new element appears on the seam (Table \ref{table:seam_changes}) and how the elements on both sides of the seam are joined (Table \ref{table:gluing}). The element that covers the seam belongs to the right group. So the left group can make the most left element of the right group longer and change its kind or its class of length ($S=2$, $S=3$ or $S\geq 4$), and with it the further development of the right group. For example, if after a step the left group ends with $q2$ and the right group begins with $q2$, the number has one $q4$ there, it belongs to the right group, and $q2$ and $q4$ develop differently.
+    \item Apart from the seams nothing depends on the neighbours: how a group changes in one step is defined by its own elements, by its input and by the most right element of its left neighbour (if this is a Solid of length 2 or 3, also by the element left of it), which acts only on the seam.
+    \item The input changes only the most right element of the group. If it is a Solid, the input decides how many digits the Solid loses. If it is an A, the input decides whether it becomes $t$ (sign $-$) or $q$ (sign $+$), and the Solid left of this A loses one digit more or one digit less. All other elements of the group change in the same way for every input.
+\end{itemize}
+
+\subsection{Two neighbouring groups}\label{sec:two_groups_props}
+
+Let a group be divided into $G_1$ (left) and $G_2$ (right), as in Definition \ref{def:letters}.
+
+\begin{proposition}[Gluing]\label{prop:gluing}
+The sign $\varepsilon$ of the right letter is the sign of the most left Solid of $G_2$; if $G_2$ has no Solid, $G_2$ passes on the sign that it receives. The gluing is $\kappa=\smile$ exactly when $G_2$ begins with an A, with $(t^-=2)$ or with $(q^+=2)$.
+\end{proposition}
+\noindent\textit{Proof.} The first sentence is Lemma \ref{lem:protocol}. By Table \ref{table:blocks} the most right digit of the blocks of $G_1$ is 0 for $\varepsilon=+$ and 1 for $\varepsilon=-$. An A at the beginning of $G_2$ passes on the sign, so its block consists of this same digit. The block of $(t^-=2)$ is $01$, and a $t$ sends $+$; the block of $(q^+=2)$ is $10$, and a $q$ sends $-$. The block of every other Solid begins with its own digit, which is the other one. $\square$
+
+In one step $\lamL$ comes first and $\lamR$ second: $\lamL$ is decided by the Configuration before the step, and $\lamR$ by the blocks, which depend on $\lamL$.
+
+\noindent\textbf{Two functions of the letters.} The letters do two different things.
+\begin{itemize}
+    \item The sign $\varepsilon$ is the carry. It is the only information that passes through a seam in the digits: by \eqref{eq:digit_rule} the new digit of a place is decided by this place and the places right of it, so in the digits nothing passes from left to right.
+    \item The left letter $\lamR$ and the gluing $\kappa$ come from the division of the number into elements and groups: they decide to which group the elements at the seam belong.
+\end{itemize}
+By Appendix \ref{sec:appendix_alphabets} the left letter is an Alternation exactly when the most right element of $G_1$ is a Solid; then it is a new element on the seam and belongs to $G_2$. Otherwise it is the Solid into which the most right A of $G_1$ has turned; it stays in $G_1$ if $\kappa=\cdot$, and it covers the seam and belongs to $G_2$ if $\kappa=\smile$. Example: $\dots{}_aA^+\ t$ with a long $t$ becomes $\dots(_aq+1)\ t$, and $(_aq+1)$ stays in $G_1$; $\dots{}_aA^+\ (_bt^-=2)\ {}_cq$ becomes $\dots(_aq+2)\ (A=1)\ {}_cq$, and $(_aq+2)$ belongs to $G_2$. The sign is $+$ in both cases.
+
+\begin{proposition}[The alphabets for one step]\label{prop:alphabets}
+For the classes of the left letter for one step (Definition \ref{def:letter_classes})
+\begin{align*}
+    \LamL&=\{+,-\}\times\{\cdot,\smile\}=\{+,\ -,\ +^{\smile},\ -^{\smile}\},\\
+    \LamR&=\{(t=2),\ (t\geq 3),\ (q=2),\ (q\geq 3),\ (A=1),\ (A\geq 2)\},\\
+    \Lambda&=\{(\lamR,(\varepsilon,\kappa)) : (\lamR,\varepsilon)\in\Lambda_\pm,\ \kappa\in\{\cdot,\smile\}\},\quad\text{where}\\
+    \Lambda_\pm&=\{((q=2),+),\ ((q\geq 3),+),\ ((t=2),-),\ ((t\geq 3),-),\\
+    &\qquad ((A=1),+),\ ((A=1),-),\ ((A\geq 2),+),\ ((A\geq 2),-)\}.
+\end{align*}
+The gluing is free: every pair of $\Lambda_\pm$ occurs with both values of $\kappa$, so $\Lambda$ has 16 pairs.
+\end{proposition}
+\noindent The proof, the alphabets for all lengths and for every number $r$ of steps are given in Appendix \ref{sec:appendix_alphabets}.
+
+The pair $\lambda$ alone does not always decide the row of Table \ref{table:gluing}: rows with the same pair differ only in the beginning of the reading of $G_2$, an A or a Solid, which $G_2$ knows itself. So $G_1$ needs from $G_2$ only the right letter, and $G_2$ needs from $G_1$ only the left letter; its own beginning it knows itself.
+
+So the development of the whole group is the development of $G_1$ and of $G_2$, where in every step $G_1$ receives the right letter of $G_2$ and $G_2$ receives the left letter of $G_1$. The left letters can change the most left element of $G_2$, and with it the right letters that $G_2$ sends in later steps, so the two lists depend on each other.
+
+In general only $\lambda_j\in\LamR\times\LamL$ is known for a list of a group. Which pairs are possible depends on the state of the group: the first pair is restricted by the Configuration of the group, the second pair by all Configurations into which the group can turn under the first pair, and so on. During $s$ steps the signs of the right letters form one of at most $2^s$ words. If the most right element of $G_1$ is a Solid that lives during these $s$ steps, at most $F_{s+2}$ (a Fibonacci number) such words are possible, since this Solid never receives its own sign twice in a row (Lemma \ref{lem:solid_losses}); if this Solid is a $t$ and Conjecture \ref{conj:solids} holds, only $s+1$ (Appendix \ref{sec:long_solids}).
+
+\noindent\textbf{Illustration: the maps of degree 0.} Figures \ref{fig:m0_nb} and \ref{fig:m0_b} show how the letters act on the simplest groups, the single elements. They are the maps $M_0$ of Section \ref{sec:map_groups}: a vertex is the class of one element (Definition \ref{def:classes}) or $\varnothing$, and the rule $\sigma_0$ keeps only the most right element of what the element has become. An arrow carries the pairs of the group $\lambda=(\lamR,\lamL)$ with which the step occurs, written as ``left letters$\colon$ right letters''. The left letter is given by its class for one step; $A$, $t$, $q$ without a length stand for both classes of this kind, and $+^{*}$, $-^{*}$ stand for $+,+^{\smile}$ and $-,-^{\smile}$. A border group always receives the right letter $+$, so its arrows carry only the left letters.
+
+\noindent\textbf{The single Alternation is degenerate.} The digits of a Solid are given by its kind, but the digits of an Alternation are given only by its neighbours: its end digit is 0 next to a $t$ and 1 next to a $q$ (Section \ref{sec:elements}). In a non-border group that consists of one A both neighbours lie outside the group, so its abstract configuration $A$ does not say whether the A begins with 0 or with 1. This is not a detail: by Proposition \ref{prop:single_A} below, the most left digit decides into which classes the A goes. Therefore in the map of non-border groups (Figure \ref{fig:m0_nb}) the vertex $A$ is divided into two vertices:
+\[
+\underline{0}A:\ \text{an Alternation whose most left digit is }0,\qquad
+\underline{1}A:\ \text{an Alternation whose most left digit is }1 .
+\]
+$\underline{0}A$ stands right of a $t$, $\underline{1}A$ right of a $q$. If the element kept by $\sigma_0$ after the step is an A, its most left digit is read from the digits of $3x+1$ and decides the vertex.
+
+\begin{proposition}[One Alternation in one step]\label{prop:single_A}
+Let a non-border group consist of one Alternation of length $a$ whose most left digit is $u$, and let it receive the pair $(\lamR,(\varepsilon,\kappa))$.
+\begin{enumerate}
+    \item The left letter is an Alternation, and its most right digit is the digit of the block of the A. So the block of the A is always read together with the last digit of $\lamR$, into a run of $a+1$ equal digits: ones for $\varepsilon=-$, zeros for $\varepsilon=+$.
+    \item If $\kappa=\cdot$, this run is a Solid of length $a+1$ that stays in the group, and it is its most right element after the step. Its class is decided by $u$ and $\varepsilon$:
+    \begin{center}
+    \begin{tabular}{c|c|c}
+         & $\varepsilon=+$ & $\varepsilon=-$ \\
+        \hline
+        $u=0$ & $(q=2)$ or $(q\geq 4)$ & $(t=3)$ or $(t\geq 4)$ \\
+        $u=1$ & $(q=3)$ or $(q\geq 4)$ & $(t=2)$ or $(t\geq 4)$ \\
+    \end{tabular}
+    \end{center}
+    \item If $\kappa=\smile$, the run is joined with the first digit of the right neighbour, covers the right seam and belongs to the right neighbour. What is left of the group is the rest of $\lamR$: nothing for $\lamR=(A=1)$, and an Alternation for $\lamR=(A\geq 2)$.
+\end{enumerate}
+\end{proposition}
+\noindent\textit{Proof.} The left neighbour of the A is a Solid, and its input is the output of the group, which is $\varepsilon$, since an A passes on its input (Lemma \ref{lem:protocol}). By Table \ref{table:blocks} the block of every element ends with 0 for the input $+$ and with 1 for $-$, and the block of $A^{\varepsilon}$ consists of this same digit. The block of a Solid ends with two different digits ($10$ or $01$), so the reading of the blocks left of the A ends with an Alternation; this is $\lamR$, and its most right digit is the digit of the block of the A. This proves 1. The run ends at the right seam if the next digit is different, that is if $\kappa=\cdot$; then it is a Solid of length $a+1\geq 2$ that does not cover the seam, so it stays in the group (rule of ownership, Section \ref{sec:two_groups}). Otherwise it covers the seam and belongs to the right neighbour, and of the group only what $\lamR$ has left apart from its last digit remains (Table \ref{table:gluing}); this proves 3. For the class in 2: the right neighbour of an A is a Solid, by Lemma \ref{lem:protocol} a $t$ for $\varepsilon=+$ and a $q$ for $\varepsilon=-$, so the most right digit of the A is 0 for $\varepsilon=+$ and 1 for $\varepsilon=-$ (Section \ref{sec:elements}). The length of an A is odd if and only if its two end digits are equal (Section \ref{sec:elements_one_step}). So $a$ is odd for $(u,\varepsilon)=(0,+)$ and $(1,-)$, and then $a+1\in\{2,4,6,\dots\}$; $a$ is even for $(u,\varepsilon)=(0,-)$ and $(1,+)$, and then $a+1\in\{3,5,7,\dots\}$. $\square$
+
+In a map with one vertex $A$ this information is lost: there the arrows from $A$ lead to all three classes of $t$ and all three classes of $q$.
+
+\begin{figure}[h!]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+  v/.style={draw,rounded corners=2pt,fill=white,inner sep=1pt,minimum height=5mm,font=\footnotesize},
+  e/.style={black!80,line width=0.4pt,-{Stealth[length=1.6mm,width=1.1mm]}},
+  l/.style={fill=white,inner sep=0.6pt,font=\scriptsize}]
+\draw[e] (-5.60,-0.15) .. controls (-5.60,0.38) and (-5.60,1.62) .. (-5.60,2.15);
+\draw[e] (-5.67,-2.95) .. controls (-5.77,-2.50) and (-5.99,-1.57) .. (-6.07,-0.76) .. controls (-6.17,0.32) and (-5.84,1.60) .. (-5.68,2.14);
+\draw[e] (-5.40,2.14) .. controls (-4.53,1.03) and (-1.08,-3.41) .. (-0.20,-4.54);
+\draw[e] (-5.24,2.49) .. controls (-3.55,2.69) and (3.57,2.69) .. (5.25,2.49);
+\draw[e] (-5.28,-0.65) .. controls (-4.30,-1.42) and (-1.32,-3.76) .. (-0.33,-4.54);
+\draw[e] (5.53,-2.95) .. controls (5.43,-2.50) and (5.21,-1.57) .. (5.13,-0.76) .. controls (5.03,0.32) and (5.36,1.60) .. (5.52,2.14);
+\draw[e] (-5.60,-2.95) .. controls (-5.60,-2.42) and (-5.60,-1.18) .. (-5.60,-0.65);
+\draw[e] (-1.55,4.34) .. controls (-0.43,3.15) and (4.25,-1.77) .. (5.36,-2.95);
+\draw[e] (1.55,4.34) .. controls (0.42,3.15) and (-4.25,-1.77) .. (-5.36,-2.95);
+\draw[e] (5.24,2.31) .. controls (3.55,2.11) and (-3.57,2.11) .. (-5.25,2.31);
+\draw[e] (5.60,-2.95) .. controls (5.60,-2.42) and (5.60,-1.18) .. (5.60,-0.65);
+\draw[e] (-5.24,2.31) .. controls (-3.55,1.89) and (3.57,0.11) .. (5.25,-0.31);
+\draw[e] (-1.37,4.47) .. controls (-0.04,4.08) and (4.01,2.87) .. (5.24,2.51);
+\draw[e] (1.75,4.35) .. controls (1.50,3.02) and (0.31,-3.20) .. (0.05,-4.54);
+\draw[e] (5.28,-0.65) .. controls (4.30,-1.42) and (1.32,-3.76) .. (0.33,-4.54);
+\draw[e] (1.37,4.47) .. controls (0.04,4.08) and (-4.01,2.87) .. (-5.24,2.51);
+\draw[e] (5.60,-0.15) .. controls (5.60,0.38) and (5.60,1.62) .. (5.60,2.15);
+\draw[e] (1.99,4.35) .. controls (2.65,3.49) and (4.77,0.70) .. (5.41,-0.15);
+\draw[e] (1.93,4.34) .. controls (2.51,3.15) and (4.90,-1.77) .. (5.48,-2.95);
+\draw[e] (5.24,2.31) .. controls (3.55,1.89) and (-3.57,0.11) .. (-5.25,-0.31);
+\draw[e] (-1.75,4.35) .. controls (-1.50,3.02) and (-0.31,-3.20) .. (-0.05,-4.54);
+\draw[e] (5.40,2.14) .. controls (4.53,1.03) and (1.08,-3.41) .. (0.20,-4.54);
+\draw[e] (-1.93,4.34) .. controls (-2.51,3.15) and (-4.90,-1.77) .. (-5.48,-2.95);
+\draw[e] (-1.99,4.35) .. controls (-2.65,3.49) and (-4.77,0.70) .. (-5.41,-0.15);
+\draw[e] (-5.24,2.22) .. controls (-3.58,1.39) and (3.35,-2.08) .. (5.16,-2.98);
+\draw[e] (5.24,2.22) .. controls (3.58,1.39) and (-3.35,-2.08) .. (-5.17,-2.98);
+\node[v,minimum width=0.85cm] (na0) at (-1.80,4.60) {$\underline{0}A$};
+\node[v,minimum width=0.85cm] (na1) at (1.80,4.60) {$\underline{1}A$};
+\node[v,minimum width=0.70cm] (nE) at (0.00,-4.80) {$\varnothing$};
+\node[v,minimum width=0.70cm] (nt2) at (-5.60,2.40) {$t_{2}$};
+\node[v,minimum width=0.70cm] (nq2) at (5.60,2.40) {$q_{2}$};
+\node[v,minimum width=0.70cm] (nt3) at (-5.60,-0.40) {$t_{3}$};
+\node[v,minimum width=0.70cm] (nq3) at (5.60,-0.40) {$q_{3}$};
+\node[v,minimum width=0.85cm] (nt4) at (-5.60,-3.20) {$t_{\geq 4}$};
+\node[v,minimum width=0.85cm] (nq4) at (5.60,-3.20) {$q_{\geq 4}$};
+\draw[e] (na0) to[bend left=30] node[l,above] {$(A{\geq}2)\colon +^{\smile},-^{\smile}$} (na1);
+\draw[e] (na1) to[bend left=30] node[l,below] {$(A{\geq}2)\colon +^{\smile},-^{\smile}$} (na0);
+\path (nt4) edge[e,loop left,looseness=5] node[l,left] {$A,q\colon +^{\smile},-^{*}$} (nt4);
+\path (nq4) edge[e,loop right,looseness=5] node[l,right] {$A,t\colon +^{*},-^{\smile}$} (nq4);
+\path (na0) edge[e,loop left,looseness=5] node[l,left] {$(A{\geq}2)\colon +^{\smile},-^{\smile}$} (na0);
+\path (na1) edge[e,loop right,looseness=5] node[l,right] {$(A{\geq}2)\colon +^{\smile},-^{\smile}$} (na1);
+\node[l] at (0.90,-0.09) {$(A{=}1)\colon +^{\smile},-^{\smile}$};
+\node[l] at (-1.07,0.81) {$(A{=}1)\colon +^{\smile},-^{\smile}$};
+\node[l] at (-5.60,-1.80) {$A,q\colon +^{\smile},-^{*}$};
+\node[l] at (5.60,-1.80) {$A,t\colon +^{*},-^{\smile}$};
+\node[l] at (-1.13,0.16) {$(q{\geq}3)\colon -^{*}$};
+\node[l] at (-0.94,-0.87) {$(t{\geq}3)\colon +^{*}$};
+\node[l] at (-5.60,1.00) {$A,q\colon +^{\smile}$};
+\node[l] at (-2.80,-1.19) {$A,q\colon +^{\smile}$};
+\node[l] at (5.60,1.00) {$A,t\colon -^{\smile}$};
+\node[l] at (2.80,-1.19) {$A,t\colon -^{\smile}$};
+\node[l] at (-1.04,1.26) {$(q{=}2)\colon -^{*}$};
+\node[l] at (1.04,1.26) {$(t{=}2)\colon +^{*}$};
+\node[l] at (-6.02,-1.15) {$A,q\colon -^{*}$};
+\node[l] at (-2.81,-2.59) {$A,q\colon -^{*}$};
+\node[l] at (5.18,-1.15) {$A,t\colon +^{*}$};
+\node[l] at (2.81,-2.59) {$A,t\colon +^{*}$};
+\node[l] at (0.01,2.64) {$A\colon -^{*}$};
+\node[l] at (-0.01,2.16) {$A\colon +^{*}$};
+\node[l] at (1.91,0.69) {$A\colon +$};
+\node[l] at (-2.60,-0.04) {$A\colon -$};
+\node[l] at (1.97,3.48) {$A\colon +$};
+\node[l] at (-1.97,3.48) {$A\colon -$};
+\node[l] at (3.71,2.09) {$A\colon +$};
+\node[l] at (3.70,0.69) {$A\colon +$};
+\node[l] at (-3.70,0.69) {$A\colon -$};
+\node[l] at (-3.71,2.09) {$A\colon -$};
+\end{tikzpicture}%
+}
+\caption{The map $M_0$ of non-border groups of degree 0, with the single Alternation divided into $\underline{0}A$ and $\underline{1}A$ by its most left digit: 8 vertices and $\varnothing$, 32 arrows, 140 edges with letters. The arrows from $\underline{0}A$ and $\underline{1}A$ to the Solids are those of Proposition \ref{prop:single_A}; for example $\underline{0}A$ goes with $A\colon +$ only to $(q=2)$ and $(q\geq 4)$, and $\underline{1}A$ only to $(q=3)$ and $(q\geq 4)$. If $\underline{0}A$ and $\underline{1}A$ are joined into one vertex $A$, the map with 26 arrows and 128 edges is obtained, in which this difference is lost.}
+\label{fig:m0_nb}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+  v/.style={draw,rounded corners=2pt,fill=white,inner sep=1pt,minimum height=5mm,font=\footnotesize},
+  e/.style={black!80,line width=0.4pt,-{Stealth[length=1.6mm,width=1.1mm]}},
+  l/.style={fill=white,inner sep=0.6pt,font=\tiny}]
+\draw[e] (-0.35,0.00) .. controls (-0.97,0.00) and (-2.23,0.00) .. (-2.84,0.00);
+\draw[e] (9.17,0.00) .. controls (8.57,0.00) and (7.51,0.00) .. (6.95,0.00);
+\draw[e] (6.24,0.00) .. controls (5.67,0.00) and (4.53,0.00) .. (3.96,0.00);
+\draw[e] (3.24,0.00) .. controls (2.55,0.00) and (1.05,0.00) .. (0.36,0.00);
+\node[v,minimum width=0.70cm] (na) at (0.00,0.00) {$A$};
+\node[v,minimum width=0.70cm] (nE) at (-3.20,0.00) {$\varnothing$};
+\node[v,minimum width=0.70cm] (nt2) at (3.60,0.00) {$t_{2}$};
+\node[v,minimum width=0.70cm] (nt3) at (6.60,0.00) {$t_{3}$};
+\node[v,minimum width=0.85cm] (nt4) at (9.60,0.00) {$t_{\geq 4}$};
+\path (na) edge[e,loop above,looseness=5] node[l,above] {$(A{\geq}2)$} (na);
+\path (nt4) edge[e,loop right,looseness=5] node[l,right] {$A,q$} (nt4);
+\node[l] at (-1.60,0.00) {$(A{=}1)$};
+\node[l] at (8.05,0.00) {$A,q$};
+\node[l] at (5.10,0.00) {$A,q$};
+\node[l] at (1.80,0.00) {$A,q$};
+\end{tikzpicture}%
+}
+\caption{The map of border groups of degree 0: 4 vertices and $\varnothing$, 6 arrows, 18 edges with letters.}
+\label{fig:m0_b}
+\end{figure}
+
+What the maps show:
+\begin{itemize}
+    \item The right letter acts on the most right element: its sign decides whether a Solid loses one or two digits and whether an A becomes a $t$ or a $q$ (Corollary \ref{cor:elements_one_step}); with $\kappa=\smile$ the element can go over to the right neighbour, and then the arrow ends in the element that was joined from the left or in $\varnothing$.
+    \item The left letter acts only through the gluing (Table \ref{table:gluing}): for example $(t=2)$ that receives $+^{\smile}$ is used up, and what is left of it on its places belongs to the right neighbour; a $(q=2)$ that receives the right letter $+$ has the block $10$, so its 1 is joined with a left letter $(t=2)$ or $(t\geq 3)$, and the element after the step is $(t=3)$ or $(t\geq 4)$.
+    \item The non-border map is symmetric: exchanging $t$ and $q$, every sign, and $\underline{0}A$ with $\underline{1}A$ maps it onto itself (Section \ref{sec:elements_one_step}; exchanging the digits exchanges the most left digit of an A). It has the loops $\underline{0}A\to\underline{0}A$, $\underline{1}A\to\underline{1}A$, $(t\geq 4)\to(t\geq 4)$, $(q\geq 4)\to(q\geq 4)$ and the cycle $\underline{0}A\to\underline{1}A\to\underline{0}A$, so already $M_0$ has cycles, and by property \ref{map:cycle} of Section \ref{sec:map_props} it alone bounds no development.
+    \item The border map is a chain $(t\geq 4)\to(t=3)\to(t=2)\to A\to\varnothing$ with two loops. The loop at $(t\geq 4)$ is the false cycle of Section \ref{sec:cyclic}; the loop at $A$ with the left letter $(A\geq 2)$ contains the trivial cycle $1\to 4\to 2\to 1$: the number $1$ has no Solid, so the zeros left of it send the left letter $(A=2)$, and $3\cdot 1+1=\underline{100}$ gives the Alternation $\underline{1}$ again. The arrow $A\to\varnothing$ with the left letter $(A=1)$ is another case: the A stands right of a Solid, all its places become zeros and are removed, and the divisions go on into the left neighbour (example: $9=\underline{1001}$, $3\cdot 9+1=\underline{11100}$, $\mathrm{Syr}(9)=\underline{111}$). The labels are left letters, not lengths of the vertex. At the right border the vertex $A$ is not divided: the most right digit of the A is always 1, and the calculation with $\underline{0}A$ and $\underline{1}A$ gives both of them the same outgoing arrows (to $\varnothing$ with $(A=1)$, and to $\underline{0}A$ and $\underline{1}A$ with $(A\geq 2)$), so they develop in the same way and one vertex $A$ is enough.
+\end{itemize}
+The maps were calculated with the numbers (Appendix \ref{sec:appendix}).
+
+\subsection{Border groups}\label{sec:border_groups}
+
+A border group is always the most right group of the number, and its input is always $+$: the right end of the number sends the sign $+$ in every step, so the signs of the right letters of a border group are $++\dots+$. The most right element of a border group is $t$ or $A$, since the number is odd. In the middle of the number a $t^+$ (left of an $A^+$) receives exactly what a $t$ at the right end receives, but an $A^+$ in the middle stands left of a $t$ and gets the digit 1 shifted into it, while at the right end it gets the digit 0. So:
+\begin{itemize}
+    \item a border group whose most right element is $t$ changes, apart from the removal of the zeroes, in the same way as the same group standing left of an $A^+$;
+    \item a border group whose most right element is $A$ has no such counterpart.
+\end{itemize}
+
+\subsection{Every group comes to the right border}\label{sec:to_border}
+
+The part of the number right of a group stays on the same places (only the divisions shift all places), and in every step at least one place is removed at the right end. So after at most $b$ steps, where $b$ is the number of digits right of a group, what has become of the group reaches the right border. No group stays in the middle of the number forever. In particular a non-border cyclic group can repeat its cycle only a limited number of times.
+
+\subsection{Examples of cyclic groups}\label{sec:cyclic}
+
+\noindent Example of a true cycle: the Configuration (A=1), which is the number 1, is a border group of period 1 that is the whole number: after a step it is (A=1) again. A true cyclic border group that is the whole number is a cycle of a Collatz sequence; the only known one is (A=1).
+
+\noindent Example of a false cycle: the border group ($_at\geq$3) $\rightarrow$ ($_at-1$) (Table \ref{table:right_border}). Its period is 1, $d=(-1)$, and its lifetime is $_at-2$ steps, after which the rows with (t=2) apply. The rest of the number changes meanwhile (Table \ref{table:false_cycle_t}).
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{c|l}
+        step & exact configuration $\widetilde C$ \\
+        \hline
+        0 & A2 t2 q2 t3 A2 q3 \textbf{t7} \\
+        1 & A1 q4 t2 A3 t3 A3 \textbf{t6} \\
+        2 & t2 q2 A3 q4 t2 q4 \textbf{t5} \\
+        3 & A1 q2 A2 t4 q2 A1 q2 A1 q2 A2 \textbf{t4} \\
+        4 & t3 q3 t2 A3 t2 A1 t3 q3 \textbf{t3} \\
+        5 & A9 q4 A1 q2 A6 \textbf{t2} \\
+    \end{tabular}
+    \caption{False cycle of the border group ($t\geq3$)}
+    \label{table:false_cycle_t}
+\end{table}
+
+\section{The length of the number}\label{sec:development}
+
+Since the number is unable to ``grow'' to the right, it can become longer only at its left end, and shorter only at its right end, by the divisions.
+
+\begin{proposition}[Exact change of the length]\label{prop:length}
+Let $x$ be odd, and let $c=1$ if the most left Solid of $x$ is a $t$ or $x$ has no Solid, and $c=0$ if it is a $q$. Then $|3x+1|=|x|+1+c$ and $|\mathrm{Syr}(x)|=|x|+1+c-\nu_2(3x+1)$; in particular $|\mathrm{Syr}(x)|\leq|x|+1$. For the odd terms $y_0,y_1,\dots$ of a Collatz sequence, with $c_j$ defined for $y_j$ in the same way,
+\begin{equation}\label{eq:length_change}
+    |y_k|-|y_0|=k+\sum_{j=0}^{k-1}c_j-N_k .
+\end{equation}
+\end{proposition}
+\noindent\textit{Proof.} By the paragraph on the zeros left of the number, the two places directly left of $x$ get the digits $c$ and $1\oplus c$ (from left to right), and all places further left stay 0. So the most left digit of $3x+1$ stands at place $|x|+1$ if $c=1$ and at place $|x|$ if $c=0$. The $\nu_2(3x+1)$ divisions remove as many places at the right end. Summing over the steps gives \eqref{eq:length_change}. $\square$
+
+\begin{corollary}[When one step shortens the number]\label{cor:shorten}
+If $x$ ends with a $t$, then $\nu_2(3x+1)=1$ and the step does not make $x$ shorter. If $x$ ends with an Alternation of length $a$ and has a Solid, then $\nu_2(3x+1)=a+1$ and $|\mathrm{Syr}(x)|-|x|=c-a$: the number becomes shorter for $a\geq 2$ in any case, and for $a=1$ exactly when its most left Solid is a $q$.
+\end{corollary}
+\noindent\textit{Proof.} The most right element receives $+$ (Lemma \ref{lem:protocol}). The block of a $t^+$ ends with $10$, so exactly one zero stands at the right end. An $A^+$ of length $a$ gives $a$ zeros; the Solid left of it also receives $+$, and its block ends with $10$ both for $t^+$ and for $q^+$ (Table \ref{table:blocks}), so exactly one more zero follows. Put $\nu_2(3x+1)$ into Proposition \ref{prop:length}. $\square$
+
+\begin{remark}[Observation, not a proof]\label{rem:growth_pattern}
+By Proposition \ref{prop:length} the growth at the left end in a step is $1+c$; it depends only on the kind of the most left Solid. This growth is not periodic in general. Example: a number of 100 digits whose 41 most left digits are ones (Appendix \ref{sec:appendix}) has after the next steps the beginnings
+\[
+\begin{aligned}
+&t41\ A2\ q6 \to A2\ t39\ A1 \to A1\ q3\ t38 \to t2\ A3\ t36\\
+&\quad\to A3\ q4\ t35 \to t4\ q2\ A2 \to A2\ t2\ A1,
+\end{aligned}
+\]
+and the growths in the steps from these numbers are $+2,+2,+1,+2,+1,+2,+2$. So the pattern $+2,+1,+2,+2,+1,+2,\dots$ ($+5$ in every 3 steps), which was claimed here before, does not hold in general, and the conclusions drawn from it (that within 3 such steps a number with the end $\dots(A=3)$ or two numbers with the end $\dots(A=2)$ are needed) are only heuristics.
+\end{remark}
+
+What is needed instead is a statement about every trajectory. By \eqref{eq:length_change}, the reduced problem \eqref{eq:real problem} is equivalent to
+\begin{equation}\label{eq:compensation}
+    \forall y_0\in 2\mathbb{N}+1,\ y_0>1\ \ \exists k\geq 1:\quad N_k>k+\sum_{j=0}^{k-1}c_j ,
+\end{equation}
+since an even term is always followed by a shorter one. So the compensation of the growth at the left end by the divisions at the right end has to be proved for every trajectory, with this exact condition and without exceptions; that some configurations compensate the growth when they occur does not show that they occur in every trajectory often enough. \eqref{eq:compensation} is not proved in this text.
+
+\section{Properties of the maps}\label{sec:map_props}
+
+\subsection{The number of abstract configurations}
+
+$\Theta_n$ is finite. Let $a_m$, $b_m$ and $c_m$ be the numbers of the abstract configurations with $m$ elements whose last element is a $t$, a $q$ or an A. After a $t$ there stands a $q$ or an A, after a $q$ a $t$ or an A, after an A a Solid, and $t$ and $q$ have three classes each, so $a_1=b_1=3$, $c_1=1$ and
+\[
+a_{m+1}=3(b_m+c_m),\qquad b_{m+1}=3(a_m+c_m),\qquad c_{m+1}=a_m+b_m.
+\]
+This gives
+\begin{center}
+\begin{tabular}{c|ccccc}
+    degree $n$ & 0 & 1 & 2 & 3 & 4 \\
+    \hline
+    at most $2^n$ elements & 1 & 2 & 4 & 8 & 16 \\
+    $|\Theta_n|$ & 7 & 37 & 745 & 273\,049 & about $3.6\cdot 10^{10}$ \\
+\end{tabular}
+\end{center}
+With every further element the number of abstract configurations grows about $4.37$ times (the largest root $\frac{3+\sqrt{33}}{2}$ of $x^2-3x-6=0$), and the next degree doubles the number of elements, so the number of abstract configurations roughly squares from one degree to the next.
+
+\subsection{Four properties}
+
+\begin{enumerate}
+    \item\label{map:edge} \textbf{Every step is an edge.} If a group with abstract configuration $\theta$ receives the pair $\lambda$ and the part kept by $\sigma_n$ has the abstract configuration $\theta'$, then $M_n$ has the edge $\theta\xrightarrow{\lambda}\theta'$, since this is how the edges are defined. So the development of a group, as long as it is a non-border group, is a path of $M_n$, and the list that the group receives is the list of this path. After a division the path follows the kept half.
+    \item\label{map:cycle} \textbf{Long paths go through cycles.} A path of length at least $|\Theta_n|$ that does not end in $\varnothing$ passes some abstract configuration twice, so it contains a cycle. If $M_n$ has no cycle, every development of a group ends in $\varnothing$, or the group comes to the right border, within fewer than $|\Theta_n|$ steps.
+    \item\label{map:lists} \textbf{The map allows lists that never occur.} An edge is a step that occurs in some number, but a path is a sequence of such steps, each of which may occur in another number. Example: a group that ends with a $t$ of at least 3 digits never receives the sign $+$ in two steps in a row. Indeed, by Table \ref{table:input} the $t$ receives $+$ only from an $A^+$ at the beginning of its right neighbour; this A becomes a $q$ that covers the seam ($t\ A^+\to(t-1)\ (q+1)$, Table \ref{table:seam_changes}) and belongs to the right neighbour, while the $t$ keeps at least 2 digits; in the next step this $q$ sends $-$ to the $t$. This is part 2 of Lemma \ref{lem:solid_losses}. In $M_n$, however, the paths of such an abstract configuration with the signs $+\,+$ exist, since every step is taken with all pairs of $\mathcal U$.
+    \item\label{map:degree} \textbf{A higher degree removes lists, not abstract configurations.} $\Theta_n\subset\Theta_{n+1}$, so no abstract configuration is lost. In the map of degree $n+1$ a group of degree $n$ is a part of a larger group, and its neighbour sends it only the letters that the neighbour's own development gives (Subsection \ref{sec:map_next}). So as long as the two parts are kept, the list of a part with abstract configuration $\theta$ that goes over to $\theta'$ belongs to $\mathcal H_n(\theta,\theta')$, but not every list of $\mathcal H_n(\theta,\theta')$ occurs for it. A single edge of $M_n$ is never removed, since it is a step that occurs in some number; what can be removed are combinations of letters in time, and an edge of the map of any $H$ is removed when all its lists are removed.
+\end{enumerate}
+
+\subsection{\texorpdfstring{From degree $n$ to degree $n+1$}{From degree n to degree n+1}}\label{sec:map_next}
+
+By Section \ref{sec:two_groups_props} the development of a group is the development of its two parts, where in every step the left part receives the right letter of the right part and the right part receives the left letter of the left part. An abstract configuration of degree $n+1$ consists of two of degree $n$, and their steps are known from $M_n$. So the steps of degree $n+1$ are put together from the steps of degree $n$; only the letters on the seam between the two parts have to agree. For this every edge of $M_n$ has to keep two more things:
+\begin{itemize}
+    \item the abstract configuration of $T(G,\lambda)$ before the division by $\sigma_n$;
+    \item the two letters that the group sends in this step: through its left seam the right letter $\overleftarrow\mu$, made of the sign of its most left Solid and of the gluing of its beginning (Proposition \ref{prop:gluing}), and through its right seam the left letter $\overrightarrow\mu$, the most right element of the reading of its blocks, up to its class for one step. Both are given by the same tables as the step itself.
+\end{itemize}
+An edge is then written $\theta\xrightarrow{\lambda\mid\mu}\theta'$ with the received pair $\lambda=(\lamR,\lamL)$ and the sent pair $\mu=(\overrightarrow\mu,\overleftarrow\mu)$. On its left seam the group receives $\lamR$ and sends $\overleftarrow\mu$, on its right seam it sends $\overrightarrow\mu$ and receives $\lamL$. So a path of the group gives the lists of both its seams, $\mathfrak H^{\mathrm L}$ and $\mathfrak H^{\mathrm R}$, and its list of a group consists of the received halves of these two lists.
+
+\noindent\textbf{One step of a group of degree $n+1$.} Let $\theta=\theta_1\theta_2$ with $\theta_1,\theta_2\in\Theta_n$ receive the pair $\lambda=(\lamR,\lamL)$. As in Section \ref{sec:two_groups_props}, first the right letters are decided and then the left letters:
+\begin{enumerate}
+    \item $\theta_2$ sends to $\theta_1$ its right letter $\overleftarrow\mu_2$. It is decided by the Configuration of $\theta_2$ before the step and by $\lamL$.
+    \item $\theta_1$ makes a step by an edge of $M_n$ with the received pair $(\lamR,\overleftarrow\mu_2)$. This edge gives $\theta_1'$ and the left letter $\overrightarrow\mu_1$ that $\theta_1$ sends to $\theta_2$.
+    \item $\theta_2$ makes a step by an edge of $M_n$ with the received pair $(\overrightarrow\mu_1,\lamL)$ and the sent right letter $\overleftarrow\mu_2$. This edge gives $\theta_2'$.
+\end{enumerate}
+The abstract configuration after the step is $\theta_1'\theta_2'$, the two abstract configurations before the division written one after another; one of them may be $\varnothing$. If it has more than $2^{n+1}$ elements, $\sigma_{n+1}$ is applied. The pair sends through its left seam the right letter of $\theta_1$ and through its right seam the left letter of $\theta_2$.
+
+Every step of a group with abstract configuration $\theta$ gives such a pair of edges, since it is a step of both parts. So the map put together in this way has every edge of $M_{n+1}$, and each of the three steps above is a choice from the edges of $M_n$ with given letters, not a search over numbers. The converse does not hold: an abstract configuration does not keep the lengths of its Alternations, but an Alternation between two Solids of the same kind has an odd length and one between Solids of different kinds an even length (Section \ref{sec:elements_one_step}). So the length of an Alternation at the beginning of $\theta_2$ depends on the end of $\theta_1$, which $M_n$ does not know. Example: $\theta_1$ ends with $(t=2)$, $\theta_2$ begins with $A\ (t=3)$. The A has odd length $a$ and gives together with the last digit of $\theta_1$ a $q$ of length $a+1$, that is $(q=2)$ or $(q\geq 4)$; but in $M_n$ the abstract configuration $\theta_2$ also has the edge with the same letters in which this $q$ is $(q=3)$, from a left neighbour that ends with $(q\geq 4)$ and an A of length 2. So the map put together can have more edges than $M_{n+1}$; every development is still a path of it.
+
+\noindent\textbf{Many steps: the map of any $H$ of degree $n+1$.} The same two parts can be kept from step to step, as long as both of them have at most $2^n$ elements and none of them is empty. Along such a path the whole group follows a path of $\theta_1$ and a path of $\theta_2$ that have the same list of the middle seam. Let $\mathcal B_n(\theta,\theta')$ be the set of the pairs $(\mathfrak H^{\mathrm L},\mathfrak H^{\mathrm R})$ of the lists of both seams of all paths from $\theta$ to $\theta'$ in $M_n$; it is the map of any $H$ together with the sent letters. Then the seam lists of every development along which the two parts are kept lie in
+\[
+\big\{(\mathfrak H^{\mathrm L},\mathfrak H^{\mathrm R}):\ (\mathfrak H^{\mathrm L},\mathfrak H^{\mathrm M})\in\mathcal B_n(\theta_1,\theta_1'')\text{ and }(\mathfrak H^{\mathrm M},\mathfrak H^{\mathrm R})\in\mathcal B_n(\theta_2,\theta_2'')\text{ for some }\mathfrak H^{\mathrm M}\big\}.
+\]
+Where a part grows beyond $2^n$ elements or disappears, the parts are chosen anew, and the next step is put together as above.
+
+\noindent\textbf{Where the higher degree removes lists.} On the middle seam the letters are no longer free: $\theta_1$ receives only what $\theta_2$ sends, and $\theta_2$ only what $\theta_1$ sends. This is how the map of degree $n+1$ removes lists of degree $n$ (property \ref{map:degree}). Example, continuing property \ref{map:lists}: let $\theta_1$ end with a $t$ of at least 3 digits and let $\theta_2$ begin with an A followed by a $t$. If $\theta_1$ receives $+$ in a step, this A turns into a $q$ that stays in $\theta_2$ and is its first element, so in the next step $\theta_2$ sends $-$ to $\theta_1$. So in such pairs $\theta_1$ never receives the sign $+$ in two steps in a row, while in $M_n$ it can.
+
+\noindent\textbf{What is built.} The work lies in the number of abstract configurations, not in the steps: their number roughly squares from one degree to the next. So the map of degree $n+1$ is not built completely, but only for the abstract configurations that are needed (Subsection \ref{sec:map_lengths}). To cut a cycle of $M_n$ it is enough to follow the abstract configurations of this cycle together with the parts of degree $n$ that can stand next to them.
+
+\subsection{Lengths}\label{sec:map_lengths}
+
+Here the lengths, which matter for the Collatz problem, are considered. For a step without division let
+\[
+\delta(G,\lambda)=|T(G,\lambda)|-|G|
+\]
+be the change of the number of digits of the group.
+\begin{itemize}
+    \item By the rule of blocks every block lies on the places of its element. So a non-border group gains digits only through its left seam, when the left letter belongs to it, and loses digits only through its right seam, when its most right element goes over to the right neighbour. Counted by places, a non-border group keeps its length; its change of length comes only from the division of the number into groups. The number itself becomes longer only at its left end and shorter only at its right end (Section \ref{sec:development}).
+    \item The left letter can be a Solid or an Alternation of any length. So in $M_n$, where the left letter is known only up to its class, the gain on an edge is not bounded. A left border group receives only $(A=1)$ or $(A=2)$ and gains at most 2 digits per step.
+    \item If a group goes through a cycle of $M_n$ without a division, it is a cyclic group, and the length of the cycle is its period; the changes of the lengths of its elements during the cycle form the vector $d$. A non-border group can stay in the map only a limited time, since it comes to the right border (Section \ref{sec:to_border}), but this time is not bounded over all numbers.
+    \item After a division by $\sigma_n$ the map follows only the kept half. The digits of the dropped half are still in the number, but the map does not know how they develop, so it can not say whether the group that is studied becomes longer or shorter. What the map does not know has to be taken as the worst case. So every edge of $M_n$ gets the \textbf{weight}
+    \[
+    w(e)=\sup\delta(G,\lambda)\in\mathbb Z\cup\{+\infty\},
+    \]
+    the supremum over all steps without division that give the edge $e$, and $w(e)=+\infty$ if $\sigma_n$ divides in this step. By the item above, $w(e)=+\infty$ also on the edges on which a left letter of a class without an upper bound of its length, $(t\geq 3)$, $(q\geq 3)$ or $(A\geq 2)$, belongs to the group.
+    \item A cycle is \textbf{non-decreasing} if the sum of the weights of its edges is at least 0; in particular every cycle with an edge of weight $+\infty$ is non-decreasing. If a development returns to the same abstract configuration, it has gone through a cycle between the two returns. So a group can return to an abstract configuration again and again without becoming shorter from one return to the next only through non-decreasing cycles; through the other cycles it can go only as many times as it has digits. A cycle with an edge of weight $+\infty$ can not be cut in $M_n$; it is passed on to the map of degree $n+1$, in which the divided group fits as a whole.
+    \item For the Collatz problem the maps are needed only through the non-decreasing cycles. Therefore the map of degree $n+1$ is built only for the parts that cut the non-decreasing cycles of degree $n$, and the maps that are built are incomplete on purpose.
+    \item No map of a fixed degree contains every group, since the number of elements of a group is not bounded. A group with more than $2^n$ elements is followed in $M_n$ only by the part that $\sigma_n$ keeps.
+\end{itemize}
+
+\begin{remark}[Status of the maps]\label{rem:maps_status}
+Proved in this section: every development of a non-border group is a path of $M_n$ (property \ref{map:edge}), so the lists of $M_n$ contain all lists that occur. Not proved, and not given by the maps alone:
+\begin{itemize}
+    \item A cycle of $M_n$ does not show that a real group goes through this cycle, since $M_n$ has paths that never occur (property \ref{map:lists}).
+    \item That a graph has no cycle concerns only what it follows: $M_n$ follows a group of more than $2^n$ elements only by the half that $\sigma_n$ keeps, so the absence of cycles in $M_n$ does not exclude a cyclic behaviour of the whole number.
+    \item The maps of a higher degree are described as a method (Subsection \ref{sec:map_next}), but they are not built; the rules by which the set of all states that can occur is closed are not proved; and no degree $n$ is known that is enough for the whole study.
+\end{itemize}
+So the maps describe how an automaton for the development of groups can be built; they are not yet a part of a proof.
+\end{remark}
+
+\section{Properties of the division into GX and GY}\label{sec:gxgy}
+
+The parts $\GX_i$ and $\GY_i$ are defined in Definition \ref{def:gxgy}. For the digits the information goes only from right to left: by the digit rule \eqref{eq:digit_rule} the new digit of a place is decided by the digits of this place and of the places right of it. So in every step $\GY$ acts on $\GX$ only through the right letter $(d,c)$.
+
+\subsection{\texorpdfstring{The pair $(\GX_i,\GY_i)$}{The pair (GX\_i, GY\_i)}}\label{sec:gxgy_pair}
+
+Lengths $|\cdot|$ are counted in digits. For every $i\geq 0$ such that no collapse happened before the moment $T_i$:
+\begin{enumerate}
+    \item\label{gx:composition} \textbf{Composition.} At the moment $T_i$ the whole number is $\GX_i\,\GY_i$: $\GY_i$ consists of the lowest $|\GY_i|$ places, and $\GX_i$ of all places above them up to the left end. Both parts are not empty.
+    \item\label{gx:eaten} \textbf{$\GY_i$ is eaten.} Let $g=|\GY_i|$, and let $Y=y\bmod 2^g$ be the value of the lowest $g$ places of the number $y$ at the moment $T_i$. In a step the lowest $g$ places of $3y+1$ are $(3Y+1)\bmod 2^g$, so they depend only on $Y$. If this value is not 0, the step removes $\nu_2\big((3Y+1)\bmod 2^g\big)<g$ places, which also depends only on $Y$; otherwise it removes all $g$ places. So the places of $\GY_i$ that are left after each step, and their digits, depend only on $\GY_i$, and every step removes at least one of them, since $3Y+1$ is even. Hence $\GY_i$ disappears completely after $\tau_i$ steps, $\tau_i$ depends only on $\GY_i$, and $1\leq\tau_i\leq|\GY_i|$. (Checked with the numbers: Appendix \ref{sec:appendix}.)
+    \item\label{gx:list} \textbf{$\GY_i$ sends its list.} During these steps $\GY_i$ passes to $\GX_i$ the list $\HL_i=(\lamL_1,\dots,\lamL_{\tau_i})$ of its right letters $\lamL_j=(d_j,c_j)$. It also depends only on $\GY_i$, since $d_j$ and $c_j$ are decided by the digits of the remaining places of $\GY_i$.
+    \item\label{gx:ages} \textbf{$\GX_i$ ages and becomes $\GY_{i+1}$.} During all $\tau_i$ steps $\GX_i$ changes under the letters of $\HL_i$. In the last step the divisions can eat more than is left of $\GY_i$; then they remove $e_i\geq 0$ further zeros from the bottom of $\GX_i$, and how many depends on the bottom of $\GX_i$. What is left is $\GY_{i+1}$.
+    \item\label{gx:builds} \textbf{The left edge builds $\GX_{i+1}$.} During the same $\tau_i$ steps the left edge builds the places of $\GX_{i+1}$ above $\GX_i$. By Proposition \ref{prop:length} every step builds 1 or 2 places, so $\tau_i\leq|\GX_{i+1}|\leq 2\tau_i$. The seam between $\GX_{i+1}$ and $\GY_{i+1}$ lies at the old top of $\GX_i$.
+    \item\label{gx:nocollapse} \textbf{No collapse.} $\GY_{i+1}$ is not empty, that is $e_i<|\GX_i|$.
+    \item\label{gx:recursion} \textbf{Recursion.} The pair $(\GX_{i+1},\GY_{i+1})$ again has the properties 1--6.
+\end{enumerate}
+Lengths: $|\GY_{i+1}|=|\GX_i|-e_i$. During one period the length of the whole number changes by $|\GX_{i+1}|-|\GY_i|-e_i$, that is by ``built minus eaten''.
+
+\subsection{What is a condition here}
+
+\begin{itemize}
+    \item Properties 1--5 follow from Definition \ref{def:gxgy}: $\GX_i$ always becomes $\GY_{i+1}$ and always builds $\GX_{i+1}$ above itself. Only the cut at the moment 0 can be chosen; after it everything is decided uniquely.
+    \item The only real condition is property 6 in every period.
+    \item If property 6 holds in every period, the number does not come to 1. At every moment $T_i$ the number consists of two non-empty parts, so it has at least two digits, and $T_i\to\infty$, since $\tau_i\geq 1$. But 1 consists of one digit and goes over into itself.
+    \item The converse is not proved: it is not known whether every non-convergent number has a cut for which no collapse happens.
+\end{itemize}
+
+No relaxations are needed. Something left of $\GX$ is simply a part of $\GX_i$, since $\GX_i$ is by definition everything above $\GY_i$; this does not act on $\GY_i$ and $\HL_i$, because the information goes only from right to left. Something between $\GX$ and $\GY$ is simply another cut at the moment 0. The construction does not break because of this.
+
+Every generation of digits lives three periods: it is built at the left edge, ages as $\GX$ and is eaten as $\GY$. For a convergent number the chain of generations breaks off at some time for every cut.
+
+\subsection{Lines}
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        period & eaten from below & ages in the middle & built at the top \\
+        \hline
+        0 & $\GY_0$ (A) & $\GX_0$ (B) & $\GX_1$ (A) \\
+        1 & $\GY_1$ (B) & $\GX_1$ (A) & $\GX_2$ (B) \\
+        2 & $\GY_2$ (A) & $\GX_2$ (B) & $\GX_3$ (A) \\
+    \end{tabular}
+    \caption{The two lines in the periods}
+    \label{table:lines}
+\end{table}
+
+In every period one line is eaten from below, and at the same time a new generation of it is born at the top. The other line waits in the middle during this time. Then the lines exchange their roles (Table \ref{table:lines}).
+
+\noindent\textbf{Length of a line.} A new generation of a line contains as many digits as the left edge built while the previous generation of this line was eaten. So every line grows or becomes thinner by itself:
+\begin{itemize}
+    \item if its generations are eaten slowly (many $t$ at the border), much is built during this time, and the line becomes thicker;
+    \item if they are eaten fast (long A at the border), little is built, and the line becomes thinner.
+\end{itemize}
+
+\noindent\textbf{Death of a line.} In the last step of eating $\GY_i$ the division can eat more than is left of it. If it also eats the whole $\GX_i$, the ageing generation of the other line disappears before its turn. This line has died, and only one line is left of the number: the whole number is now $\GX_{i+1}$. This is the collapse, that is property 6 does not hold.
+
+\subsection{Two kinds}
+
+By choosing the cut, one chooses where the second line begins. So every number is of kind 1 or of kind 2 (Definition \ref{def:gxgy}), and there is no third kind.
+
+\noindent\textbf{Kind 1.} The moment and the cut can be chosen so that no line ever dies. Then properties 1--7 hold, and the number is certainly not convergent.
+
+\noindent\textbf{Kind 2.} For every moment and every cut one of the lines dies sooner or later. Every convergent number is of this kind: 1 is one digit, and two lines do not fit into it. If a non-convergent number of kind 2 exists, it lives in this way: a line dies, the rest is cut again (amendment 6$'$), again one line dies, again it is cut, and so on without end. Properties 1--7 without 6$'$ do not cover such a number.
+
+So the question whether all non-convergent numbers fall under properties 1--7 is exactly the question whether a non-convergent number of kind 2 exists.
+
+\noindent\textbf{How a line can die in a non-convergent number.} To eat the ageing generation completely, one step has to eat at least its length. There are two ways:
+\begin{itemize}
+    \item \textbf{2a, thinning.} The generations of one line are always eaten fast, the line becomes thinner down to 1 or 2 digits, and a small overshoot is enough for it. The other line becomes thicker during this time and holds the number.
+    \item \textbf{2b, collapse.} Both lines are long, but one step removes a whole generation. This is a very large division, after which the number grows again.
+\end{itemize}
+Neither 2a nor 2b is excluded here. If both are excluded, every non-convergent number is of kind 1 and falls under properties 1--7 without the amendment.
+
+\subsection{What is missing for a proof}
+
+Properties 1--5 are forced. So to check 1--7 for all $i$ means to follow the trajectory forever. For the check to come down to a finite number of tables, one more property is needed:
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item\label{gx:closure} \textbf{Closure.} There is a finite set $K$ of abstract configurations of pairs (as in Definition \ref{def:configurations}: the kinds of the elements, the short lengths exactly and the long lengths as ``at least a bound''). It is required that
+    \begin{itemize}
+        \item $(\GX_0,\GY_0)$ has an abstract configuration from $K$;
+        \item for every abstract configuration from $K$ all pairs with it satisfy property 6;
+        \item their next pairs again have an abstract configuration from $K$.
+    \end{itemize}
+\end{enumerate}
+Then properties 1--7 for all $i$ follow by induction.
+
+\begin{remark}[The role of $K$]\label{rem:K_role}
+Property 6 is ``no collapse'', and no collapse in every period implies that the number does \emph{not} reach 1 (Subsection ``What is a condition here''). So a set $K$ with property \ref{gx:closure} is a \textbf{certificate of non-convergence}: it shows that the number is of kind 1. It is a tool for a refutation of the Collatz conjecture, not for its proof. A proof needs two other statements:
+\begin{enumerate}
+    \item[(I)] No number is of kind 1: for every number, every moment and every cut a line dies after finitely many periods. A finite description like $K$ could serve here only in the converse form: it would have to show that every pair that can occur leads to a collapse.
+    \item[(II)] No non-convergent number of kind 2 exists (Subsection ``Two kinds''): even if lines die again and again, the number reaches 1.
+\end{enumerate}
+Even a full answer to (I) does not finish the proof without (II).
+\end{remark}
+
+To build such descriptions an exact property helps: the next pair depends on $\GY_i$ only through $\HL_i$. Two parts $\GY_i$ with the same list $\HL_i$ give the same next pair. So $\GY$ can be described by its list instead of its abstract configuration.
+
+Where it is difficult:
+\begin{itemize}
+    \item \textbf{Cycle without collapse.} There are finitely many pairs, and $K$ consists simply of them.
+    \item \textbf{Growth.} From properties 4 and 5 follow $|\GX_i|\leq 2\tau_{i-1}$ and $|\GY_i|\leq|\GX_{i-1}|\leq 2\tau_{i-2}$. So if the length of the number is not bounded, the $\tau_i$ are not bounded either. Then a finite $K$ has to describe what the left edge builds during an arbitrarily long time. Exactly here no pattern was found so far: a long $t$ at the border.
+\end{itemize}
+
+\newpage
+
+\appendix
+\section{Calculations with the numbers themselves}\label{sec:appendix}
+
+This appendix collects what was done with the numbers themselves and not with their configurations: the checks of the rules and the sources of the examples. The main text does not use it.
+
+\begin{itemize}
+    \item The properties of groups in Section \ref{sec:group_props} were checked by direct calculation on all odd numbers below $2^{18}$ and on random numbers with up to 400 digits.
+    \item The protocol between elements (Table \ref{table:input}) was checked on 1\,207\,227 elements of 20\,000 random odd numbers with 20 to 299 digits: for every element the sign given by the table, together with the digit fixed by the notation, gives the same sum $d+c$ as the calculation from the digits.
+    \item The rule of blocks (Table \ref{table:blocks}) is proved in the text. As a control it was compared with 3x+1 calculated directly on all odd numbers below $2^{20}$ and on 20\,000 random odd numbers with up to 3000 digits, without a difference.
+    \item Table \ref{table:seam_changes} was checked on 40\,000 random numbers (4\,279\,761 places, Solids of length 2 to 20): on every place left of the most right element the digits after 3x+1 are the ones given by its rows, and the rows can be read one after another exactly when every Solid left of a seam stays a Solid. Every row of Table \ref{table:seam_changes_full} was checked on 300 numbers with random lengths of the neighbours.
+    \item The right letter (Proposition \ref{prop:gluing}) was checked on 332\,478 seams between elements of 20\,000 random odd numbers with 12 to 80 digits: the gluing is $\smile$ exactly when the right group begins with an A, with $(t^-=2)$ or with $(q^+=2)$, and all 16 pairs of $\Lambda$ for one step occur.
+    \item Table \ref{table:gluing} was checked on 200\,000 random pairs of digit strings: in every case the Configuration of the two strings written one after another is the one given by the table. It was also checked on 50\,000 cuts of numbers after a step.
+    \item Table \ref{table:left_Part_changes} was checked on all odd numbers below $2^{17}$: every row holds, the rows with a Solid that does not stay a Solid under the condition stated in the text. Without the length of the neighbouring block, the old rows $A^-\ q\to(t+1)\ q$ and $A^+\ t\to(A=1)\ (q+1)\ t$ fail for $(q^+=2)$ and $(t^-=2)$, for example for 9 and 89.
+    \item The formula $|3x+1|=|x|+1+c$ of Proposition \ref{prop:length} (proved in the text) was checked on all odd $x<2^{17}$.
+    \item Conjecture \ref{conj:solids} is not proved. For $t$ it was checked by direct calculation for up to 2000 steps, and on 3000 random odd numbers with 30 to 400 digits: all windows of consecutive steps of all Solids that are not the most right element (177\,409 windows for $t$) without a violation. For $q$ the same check found 158 violations in 177\,306 windows, almost all of them with the $q$ directly above the last digit 1, as in the example 2049 (Subsection \ref{sec:long_solids}). Lemma \ref{lem:solid_losses} is proved in the text; on the same numbers it held without exception.
+    \item The example of a $t$ of length 40 in Subsection \ref{sec:long_solids} is taken from one of the checked numbers.
+    \item The example of Remark \ref{rem:growth_pattern} is a number of 100 digits: 40 ones, then 59 random digits (the first of them happened to be 1, so the number begins with $t41$), and a last 1.
+    \item The properties \ref{gx:eaten} and \ref{gx:list} of Section \ref{sec:gxgy} (cut between places) were checked on 2000 random cuts, each with 5 random parts $\GX$: always $\tau_i\leq|\GY_i|$, and $\tau_i$ and the letters $(d,c)$ did not depend on $\GX$.
+    \item Table \ref{table:false_cycle_t} starts from the number 1471615.
+    \item The maps of degree 0 (Figures \ref{fig:m0_nb} and \ref{fig:m0_b}) were calculated on all odd numbers below $2^{16}$ and on random odd numbers with up to about 200 digits: 1\,120\,000 numbers for the maps with one vertex $A$, and two further runs of 300\,000 numbers with the Alternation divided by its most left digit. Every single element that is not the most right (or is the most right) element was followed through one step with the rule of ownership. In every run all edges were found among the first 20\,000 numbers and the rest added none; the left border groups gave no further edge, and joining $\underline{0}A$ and $\underline{1}A$ gives exactly the map with one vertex $A$. The classes into which $\underline{0}A$ and $\underline{1}A$ go are proved (Proposition \ref{prop:single_A}); for the other arrows that no edge is missing is checked in this way, not proved.
+\end{itemize}
+
+\subsection{Long-term change of Solids}\label{sec:long_solids}
+
+Let $S$ be a Solid of length $L$ that is not the most right element of the number, and let it be followed as long as it is a Solid and not the most right element.
+
+\begin{lemma}[Losses of a Solid]\label{lem:solid_losses}
+\begin{enumerate}
+    \item In every step $S$ loses 1 digit if it receives its own sign ($+$ for $t$, $-$ for $q$) and 2 digits if it receives the opposite sign.
+    \item $S$ never receives its own sign in two steps in a row, so it never loses 1 digit in two steps in a row.
+    \item Hence during any $k$ consecutive steps $S$ loses at least $k+\lfloor k/2\rfloor$ and at most $2k$ digits, and after $j$ steps it is still a Solid if $L-2j\geq 2$.
+\end{enumerate}
+\end{lemma}
+\noindent\textit{Proof.} 1 is (F1) of Appendix \ref{sec:appendix_alphabets} (Table \ref{table:blocks}); $S$ does not become longer at its left end, since the block of its left neighbour, which receives the own sign of $S$, does not end with the digit of $S$. 2: a $t$ receives $+$ only from an $A^+$ at the beginning of its right neighbour (Table \ref{table:input}); this A becomes a $q$ directly right of the $t$ ($t\ A^+\to(t-1)\ (q+1)$, Table \ref{table:seam_changes}), so in the next step the $t$ receives $-$. In the same way a $q$ receives $-$ only from an $A^-$, which becomes a $t$ directly right of the $q$ ($q\ A^-\to(q-1)\ (t+1)$), so in the next step the $q$ receives $+$. 3: in $k$ steps with losses 1 or 2 and no two losses of 1 in a row there are at most $\lceil k/2\rceil$ losses of 1, so the loss is at least $2k-\lceil k/2\rceil=k+\lfloor k/2\rfloor$. $\square$
+
+\begin{conjecture}[Law of long Solids]\label{conj:solids}
+If $S$ is a $t$, then during any $k$ consecutive steps it loses $\lfloor k\log_2 3\rfloor$ or $\lfloor k\log_2 3\rfloor+1$ digits. In particular, after $j$ steps it has $L-\lfloor j\log_2 3\rfloor$ or $L-\lfloor j\log_2 3\rfloor-1$ digits, on average it loses $\log_2 3\approx 1.585$ digits per step, and its losses (1 or 2 per step) form a Sturmian sequence with slope $\log_2 3-1$.\footnote{This statement is not proved here. A proof would have to use the value of the part of the number right of $S$; if it is taken from the literature on Sturmian sequences, a reference to a work with its proof is needed.}
+\end{conjecture}
+
+\noindent This law was stated here before for every Solid and called proved. For $q$ it is false. Example: $2049=\underline{1\,0000000000\,1}$ is $A1\ q10\ A1$; its $q$ receives $+$ in every step and loses 2 digits in every step ($q10\to q8\to q6\to q4\to q2$), so in 3 steps it loses $6>\lfloor 3\log_2 3\rfloor+1=5$ digits. Every $q$ that stands directly above the last digit 1 of the number behaves so, and the check of Appendix \ref{sec:appendix} found a few violations of other kinds too. For $q$ only Lemma \ref{lem:solid_losses} holds. For $t$ no violation was found, but the law is not proved, so everything that follows from it is conditional. If Conjecture \ref{conj:solids} holds, then for a $t$:
+\begin{itemize}
+    \item everything that stands right of $S$ changes the length of $S$ by at most one digit during the whole life of $S$; the inputs only decide which of the two values occurs;
+    \item after $j$ steps $S$ still exists (has at least 2 digits) if $\lfloor j\log_2 3\rfloor\leq L-3$, and it certainly does not exist any more if $\lfloor j\log_2 3\rfloor\geq L-1$, so its lifetime is known up to one step; in this sense a $t$ is \textbf{long} for time $s$ if $L\geq\lfloor s\log_2 3\rfloor+3$;
+    \item during $s$ steps only $s+1$ different sequences of losses are possible,\footnote{This is the number of different words of length $s$ in a Sturmian sequence; a reference to a work with its proof is needed.} and the elements right of $S$ only decide which of them occurs; in particular $S$ never receives the opposite sign three times in a row, since that would be a loss of $6>\lfloor 3\log_2 3\rfloor+1$ digits in 3 steps.
+\end{itemize}
+Without the conjecture, Lemma \ref{lem:solid_losses} gives for $t$ and $q$: after $j$ steps the length lies between $L-2j$ and $L-j-\lfloor j/2\rfloor$, and during $s$ steps at most as many sequences of losses are possible as there are words of length $s$ over $\{1,2\}$ without two 1s in a row, that is the Fibonacci number $F_{s+2}$.
+
+\noindent Example: a $t$ of length 40 had after $1, 2, 3, \dots$ steps the lengths 39, 37, 36, 34, 32, 31, 29, 28, 26, 24, \dots{} and still 2 digits after 24 steps (where this example comes from is given in Appendix \ref{sec:appendix}).
+
+\subsection{Long Solids as separators}
+
+Everything left of a non-border Solid $S$ receives a constant sign as long as $S$ has at least 2 digits: $+$ if $S$ is $t$ and $-$ if $S$ is $q$, whatever stands right of $S$ (Lemma \ref{lem:protocol}). By Lemma \ref{lem:solid_losses} this lasts at least $\lfloor L/2\rfloor$ steps. If $S$ is a $t$ and Conjecture \ref{conj:solids} holds, it lasts at least $1+\max\{j:\lfloor j\log_2 3\rfloor\leq L-3\}$ steps, that is about $L/\log_2 3$ steps (for example 24 steps for $L=40$). So a long Solid divides the number into two parts: during this time the part left of $S$ develops independently of the part right of $S$. The only connection between them is the length of $S$ itself, which after $j$ steps lies between $L-2j$ and $L-j-\lfloor j/2\rfloor$ (Lemma \ref{lem:solid_losses}), and is known up to one digit if $S$ is a $t$ and Conjecture \ref{conj:solids} holds.
+
+\section{Alphabets of a seam}\label{sec:appendix_alphabets}
+
+This appendix proves the alphabets of Proposition \ref{prop:alphabets} and the classes of Definition \ref{def:letter_classes}. It uses only configurations and the tables of the seams, not the value of the number.
+
+\subsection{The left letter}
+
+The left letter $\lamR$ is decided by the most right element of $G_1$ and by $\lamL$ alone, unless this element is a Solid that does not stay a Solid (last column of Table \ref{table:seam_changes}); then $\lamR$ can contain pieces of the blocks left of it (Table \ref{table:seam_changes_full}). If $\lamR$ begins left of $G_1$, it can also depend on the left letter that $G_1$ receives: $G_1$ passes on a left letter, as a group without a Solid passes on the right letter. The left letter is
+\begin{itemize}
+    \item $(A=1)$, if the most right element of $G_1$ is a Solid that stays a Solid and whose right letter is its own sign ($t^+$, $q^-$);
+    \item $(A=2)$, if it is a Solid that stays a Solid and whose right letter is the opposite sign ($t^-$, $q^+$);
+    \item $(t=a+1)$ for $A^-$ and $(q=a+1)$ for $A^+$, if it is an Alternation of length $a$.
+\end{itemize}
+So $\lamR$ is an Alternation exactly when the most right element of $G_1$ is a Solid, and then $\lamR$ is a new element; $\lamR$ is a Solid exactly when the most right element of $G_1$ is an A, and then $\lamR$ is this A after the step.
+
+\subsection{The alphabets for all lengths}
+
+If the left letter is known with its exact length, the alphabets are
+\begin{align*}
+    \LamL&=\{+,-\}\times\{\cdot,\smile\},\qquad \LamR=\{(t=k),\ (q=k) : k\geq 2\}\cup\{(A=k) : k\geq 1\},\\
+    \Lambda_\pm&=\{((q=k),+),\ ((t=k),-) : k\geq 2\}\cup\{((A=k),+),\ ((A=k),-) : k\geq 1\},\\
+    \Lambda&=\{(\lamR,(\varepsilon,\kappa)) : (\lamR,\varepsilon)\in\Lambda_\pm,\ \kappa\in\{\cdot,\smile\}\}.
+\end{align*}
+So a pair occurs if and only if its left letter and its sign form a pair of $\Lambda_\pm$; $((t=k),+)$ and $((q=k),-)$ are the only combinations of a left letter and a sign that do not occur, the gluing $\kappa$ can be either value, and every letter of $\LamR$ and of $\LamL$ occurs in $\Lambda$. In a pair with $+$ the most right digit of $\lamR$ is 0, in a pair with $-$ it is 1. For an Alternation this digit is not given by the letter itself, so $((A=k),+)$ and $((A=k),-)$ are different pairs.
+
+\noindent\textit{Proof.} By Table \ref{table:blocks} the most right digit of the block of an element is 0 if its sign is $+$, and 1 if it is $-$. The most right digit of $\lamR$ is the most right digit of the block of the most right element of $G_1$, and the sign of this element is the sign $\varepsilon$ of $\lamL$. So for $\varepsilon=+$ the left letter is a $q$ or an A, and for $\varepsilon=-$ it is a $t$ or an A.
+
+All other pairs occur. If $t$ and $q$ are exchanged and every sign is replaced by the opposite one, every block is replaced by the block with the opposite digits, and every sent sign by the opposite sign. So a group for a pair $((q=k),+)$ or $((A=k),+)$ becomes a group for $((t=k),-)$ or $((A=k),-)$, and the gluing stays the same, since equal digits stay equal. So it is enough to give a group $G_1$ for every pair of $\Lambda_\pm$ with $\varepsilon=+$, together with a beginning of $G_2$ for each value of $\kappa$. Its most right element receives $+$ from the beginning of $G_2$ (from a $t$, or from an $A^+$ if this element is a $t$). The groups are written from the left. Where the most right element of $G_1$ is a $q$ or an A, it can receive $+$ from a $t$ of length at least 3 at the beginning of $G_2$, which gives $\kappa=\cdot$, or from $(t^-=2)$ followed by a $q$, which gives $\kappa=\smile$; this concerns all items except the one for $((A=1),+)$.
+\begin{itemize}
+    \item $((q=k),+)$, $k\geq 2$: $G_1=S\ (A=k-1)$ with any Solid $S$. The block of $A^+$ is $k-1$ zeros, and the block of $S$, which also receives $+$, ends with $10$. So the reading ends with $1$ and $k$ zeros: $\lamR=(q=k)$.
+    \item $((A=1),+)$: $G_1$ ends with a $t$ of length $L\geq 3$. Its block is $L-1\geq 2$ ones followed by one zero. This $t$ receives $+$ only from an $A^+$ at the beginning of $G_2$, so $\kappa=\smile$. For $\kappa=\cdot$, let $G_1$ end with $t\ (q=2)$ and let $G_2$ begin with a $t$ of length at least 3. The blocks of $t^-$ and $(q^+=2)$ end with $01$ and are $10$, so the reading ends with $(t=2)\ (A=1)$, and the block of the $t$ of $G_2$ begins with 1.
+    \item $((A=2),+)$: $G_1$ ends with a $q$ of length $L\geq 4$. Its block is $L-2\geq 2$ zeros followed by $1$ and $0$.
+    \item $((A=k),+)$, $k\geq 3$: write $k=3m+e$ with $m\geq 1$ and $e\in\{0,1,2\}$. $G_1$ ends with $m$ Solids of length 3: a $q3$ at the right end, and then $t3$ and $q3$ alternately. They receive $+,-,+,\dots$, so their blocks are $010$, $101$, $010$, \dots, which together are $3m$ alternating digits. Directly left of them stands: for $e=0$ an A of length at least 2; for $e=1$ a Solid of length 2, and left of it one more element; for $e=2$ a Solid of length at least 4. Then the alternation goes on for $e$ more digits, and two equal digits follow. So $\lamR=(A=k)$. $\square$
+\end{itemize}
+
+\subsection{Classes of the left letter}
+
+Let a group $G_2$ be followed up to time $n$, and let it receive the left letter $\lamR$ in step $i\leq n$, so that $r=n-i$ steps follow after this letter. The elements considered are not the most right element of the number. As for the classes $(S=2)$, $(S=3)$, $(S\geq 4)$ of the Solids of a group, the inputs are free: in every step every element can receive $+$ or $-$.
+
+\begin{definition}[Classes for $r$ steps]\label{def:classes_r}
+Two values of the left letter of the same kind are \textbf{equivalent for $r$ steps} if they give $G_2$ the same kinds of elements at the times $i,\dots,i+r$, for every $G_2$ and for all letters that $G_2$ receives later. A \textbf{class} for $r$ steps is a set of values that are equivalent to each other. In the same way two lengths of an element of $G_2$ are equivalent for $s$ steps if they give $G_2$ the same kinds of elements during the next $s$ steps.
+\end{definition}
+
+\noindent\textbf{Facts from the seam tables.}
+\begin{itemize}
+    \item[(F1)] A Solid loses 1 digit if it receives its own sign and 2 digits if it receives the opposite sign (Table \ref{table:long_lengths}). It stays a Solid if and only if at least 2 digits are left, that is if it has at least 3 digits and receives its own sign, or at least 4 digits (last column of Table \ref{table:seam_changes}).
+    \item[(F2)] If a Solid stays a Solid, its length appears after the step only in its own length; the kinds and the lengths of all other elements do not depend on it (every row of Table \ref{table:seam_changes} holds for every length).
+    \item[(F3)] An Alternation of length $a$ becomes a Solid of the opposite sign of length $a+1$, or $a+2$ if it is joined with $(q^+=2)$ or $(t^-=2)$ right of it (Table \ref{table:long_lengths}, Table \ref{table:seam_changes_full}). The kinds after the step do not depend on $a$: no row of the tables is divided by the length of an A.
+    \item[(F4)] By Table \ref{table:gluing}, $G_2$ receives from $\lamR$: nothing, if $\lamR$ is a Solid that is not joined (it stays in $G_1$); a Solid of length $k+1$, if $\lamR=(t=k)$ or $(q=k)$ is joined with the first digit of $G_2$; an Alternation of length $k$, $k+m$ or $k-1$, if $\lamR=(A=k)$, where $m\geq 1$ is the length of an A at the beginning of $G_2$ and an A of length 0 disappears. What else $G_2$ gets at the seam (one digit more for its first Solid, a new $(S=2)$) does not depend on $k$.
+\end{itemize}
+
+\begin{lemma}[Classes of Solids]\label{lem:class_solids}
+Let a Solid of $G_2$ have length $L\geq 2$, and let $s$ steps follow. Then all lengths $L\geq 2s+2$ are equivalent for $s$ steps, and a length $L\leq 2s+1$ is equivalent to no other length.
+\end{lemma}
+
+\noindent\textit{Proof.} Let $L\geq 2s+2$. By (F1), after $j\leq s-1$ steps at least $L-2j\geq 4$ digits are left, so the Solid stays a Solid in each of the $s$ steps, and by (F2) its length changes nothing else. So all these lengths give the same kinds.
+
+Let $L\leq 2s+1$ and $L'>L$; then $s\geq 1$. If $L=2$, give it its own sign: by (F1) it does not stay a Solid, and $L'\geq 3$ does. If $L\geq 3$, give it in $j=\lceil (L-3)/2\rceil\leq s-1$ steps the signs that take away exactly $L-3$ digits (one or two in each step), and then the opposite sign: $L$ has 3 digits and does not stay a Solid, while $L'$ has at least 4 digits and stays. In both cases the kinds differ within $s$ steps. $\square$
+
+For $s=1$ Lemma \ref{lem:class_solids} gives the classes $(S=2)$, $(S=3)$, $(S\geq 4)$ of Definition \ref{def:classes}.
+
+\begin{lemma}[Classes of Alternations]\label{lem:class_alt}
+Let an Alternation of $G_2$ have length $a\geq 1$, and let $s\geq 1$ steps follow. Then all lengths $a\geq 2s-1$ are equivalent for $s$ steps, and a length $a\leq 2s-2$ is equivalent to no other length.
+\end{lemma}
+
+\noindent\textit{Proof.} By (F3), after the first step the Alternation is a Solid of length $a+1$ or $a+2$, the kinds after this step do not depend on $a$, and $s-1$ steps follow. By Lemma \ref{lem:class_solids} for $s-1$ steps, all lengths of the Solid that are at least $2s$ are equivalent, so all $a\geq 2s-1$ are equivalent. If $a\leq 2s-2$, then in the case without joining the Solid has $a+1\leq 2(s-1)+1$ digits, so by Lemma \ref{lem:class_solids} the length $a$ is equivalent to no other length. $\square$
+
+\begin{theorem}[Classes of the left letter]\label{thm:classes}
+The classes of the left letter for $r$ steps are
+\begin{center}
+\small
+\begin{tabular}{c|p{5.2cm}|p{5.2cm}}
+           & $(t=k)$ and $(q=k)$ & $(A=k)$ \\
+    \hline
+    $r=0$      & all $k\geq 2$ together & $k=1$; all $k\geq 2$ together \\
+    $r\geq 1$  & $k=2$; \dots; $k=2r$; all $k\geq 2r+1$ together & $k=1$; \dots; $k=2r-1$; all $k\geq 2r$ together \\
+\end{tabular}
+\end{center}
+Inside a class the length of $\lamR$ changes only lengths, and it is written as in the tables, for example $(A-1)$ or $(t+1)$.
+\end{theorem}
+
+\noindent\textit{Proof.} Let $\lamR=(t=k)$ or $(q=k)$. If it is not joined, $G_2$ does not depend on $k$ (F4). If it is joined, $G_2$ receives at time $i$ a Solid of length $L=k+1$, and $r$ steps follow. For $r=0$ only its kind counts. For $r\geq 1$, by Lemma \ref{lem:class_solids} all $L\geq 2r+2$, that is all $k\geq 2r+1$, are equivalent, and each $L\leq 2r+1$, that is each $k\leq 2r$, is equivalent to no other length.
+
+Let $\lamR=(A=k)$. By (F4), $G_2$ receives an Alternation of length $a=k$, $k+m$ or $k-1$. For $r=0$ only the kinds at time $i$ count; they depend only on whether the Alternation of length $k-1$ exists, so $k=1$ is alone and all $k\geq 2$ are equivalent. Let $r\geq 1$. All three lengths are at least $k-1$. If $k\geq 2r$, they are at least $2r-1$, and by Lemma \ref{lem:class_alt} for $s=r$ all such $k$ are equivalent. If $2\leq k\leq 2r-1$, then in the case $a=k-1\leq 2r-2$ the letter is equivalent to no other one by Lemma \ref{lem:class_alt}. And $k=1$ is alone, since then the Alternation of length $k-1$ disappears, while for every $k\geq 2$ it exists. $\square$
+
+\noindent\textbf{The alphabets for $r$ steps.} For every $r$, $\LamL=\{+,-\}\times\{\cdot,\smile\}$ and $\Lambda=\{(\lamR,(\varepsilon,\kappa)) : (\lamR,\varepsilon)\in\Lambda_\pm,\ \kappa\in\{\cdot,\smile\}\}$, as for all lengths. Written out, $\LamR$ and $\Lambda_\pm$ are, for $r=0$:
+\begin{align*}
+    \LamR&=\{t,\ q,\ (A=1),\ (A\geq 2)\},\\
+    \Lambda_\pm&=\{(q,+),\ (t,-),\ ((A=1),+),\ ((A=1),-),\ ((A\geq 2),+),\ ((A\geq 2),-)\};
+\end{align*}
+for $r=1$ they are given in Proposition \ref{prop:alphabets}; for $r=2$:
+\begin{align*}
+    \LamR&=\{(t=2),\ (t=3),\ (t=4),\ (t\geq 5),\ (q=2),\ (q=3),\ (q=4),\ (q\geq 5),\\
+    &\qquad (A=1),\ (A=2),\ (A=3),\ (A\geq 4)\},\\
+    \Lambda_\pm&=\{((q=2),+),\ ((q=3),+),\ ((q=4),+),\ ((q\geq 5),+),\\
+    &\qquad ((t=2),-),\ ((t=3),-),\ ((t=4),-),\ ((t\geq 5),-),\\
+    &\qquad ((A=1),+),\ ((A=2),+),\ ((A=3),+),\ ((A\geq 4),+),\\
+    &\qquad ((A=1),-),\ ((A=2),-),\ ((A=3),-),\\
+    &\qquad ((A\geq 4),-)\};
+\end{align*}
+and in general, for $r\geq 1$:
+\begin{align*}
+    \LamR&=\{(t=k),\ (q=k) : 2\leq k\leq 2r\}\cup\{(t\geq 2r+1),\ (q\geq 2r+1)\}\\
+    &\qquad\cup\{(A=k) : 1\leq k\leq 2r-1\}\cup\{(A\geq 2r)\},\\
+    \Lambda_\pm&=\{((q=k),+),\ ((t=k),-) : 2\leq k\leq 2r\}\\
+    &\qquad\cup\{((q\geq 2r+1),+),\ ((t\geq 2r+1),-)\}\\
+    &\qquad\cup\{((A=k),+),\ ((A=k),-) : 1\leq k\leq 2r-1\}\\
+    &\qquad\cup\{((A\geq 2r),+),\ ((A\geq 2r),-)\}.
+\end{align*}
+So $\LamR$ has $6r$ letters, $\Lambda_\pm$ has $8r$ pairs and $\Lambda$ has $16r$ pairs. The combinations $(t,+)$ and $(q,-)$ do not occur for any class. The right letter needs no classes: $\LamL=\{+,-\}\times\{\cdot,\smile\}$ for every $r$.
 
 \end{document}
+
+% ======================================================================
+% Old drafts and open notes of the author, kept from earlier versions.
+% Text after \end{document} is not typeset.
+%
+% Open notes that stood in the text (answered by Tables seam_changes_full
+% and gluing; see claude/ARCHIVE.md):
+%   t A t -> t q t ????
+%   t-1 q-1 will not become A????
+%   From now on it becomes very hard to determine which elements convert
+%   into which and which elements are spawned, so we will update our
+%   notation: ???TODO???
+%
+% Draft on loops (stood after the reduced problem):
+% Since our number has limited length amount of numbers that is following current number and that have same length as current one is limited. Instead of line: $x\rightarrow$ number with length bigger or equal to $x\rightarrow$number with length bigger or equal to $x\rightarrow$number with length bigger or equal to $x\rightarrow$...number with length smaller than $x$\\
+% we can use:$x\rightarrow$ number with length bigger than $|x|\rightarrow$first number with length equal to $x\rightarrow$number with length bigger than $|x|\rightarrow$ number with length bigger than $|x|\rightarrow$second number with length equal to $x\rightarrow$...last number with length equal to $x$. And since this point we apply \eqref{eq:semi real problem} to this last number with length equal to $x$, none of numbers following it will have length equal to $|x|$: LOOPS???
+% last number with length equal to $x\rightarrow$number with length bigger than $|x|\rightarrow$ number with length bigger than $|x|\rightarrow...\rightarrow$number with length smaller than $x$\\
+% So we transform \eqref{eq:semi real problem}:
+% \begin{equation} \label{eq:real problem}
+%     (\forall x_1,i\in \mathbb{N}\exists j\in\mathbb{N}:(j>i\land |Collatz(x_1)_i|\geq|Collatz(x_1)_j|))
+% \end{equation}
+%
+% Draft of the most right element with an asterisk:
+% \paragraph{...on part right to separation zero:}
+% Reminder: only parts that have one on right side can be most right part of the number. They are t (already checked) and A.
+% \\Must not be forgotten that on part right to separation zero we can not forget +1. In this type of table Iwe write this +1 as initial carry (otherwise to the most right of the number there is no place to gather this carry)
+% \\ We will notice Alternations with initial carry as Alternation with asterik: $A^*$
+%
+% Example number (the digits shown are not this number, and the result
+% written here is wrong; see claude/ARCHIVE.md):
+% 1111111100000000000111111010101010000001010101011111110101010101 -> 101111110100000000010111101111111110000100000000011111100000000000
+% Given number is $70093999087743$, which number will it be after $f(x)$?
+% $70093999087743=\underline{\overbrace{11111111}^t\overbrace{00000000000}^q\overbrace{111111}^t\overbrace{01010101}^A\overbrace{000000}^q\overbrace{10101010}^A\overbrace{1111111}^t}$
+% Its Configuration is: t-q-t-A-q-t
+% so it will become: (A=2)-t-(A=2)-q-(A=2)-t-t-q-
